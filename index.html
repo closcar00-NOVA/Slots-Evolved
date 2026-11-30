@@ -545,10 +545,11 @@
       max-width: 540px;
       text-align: center;
       box-shadow: 0 0 40px rgba(0, 240, 255, 0.18);
-      max-height: 88vh;
+      max-height: 92vh;
       overflow-y: auto;
     }
 
+    .modal-card.wheel-card { max-width: 580px; }
     .modal-card.wide { max-width: 680px; text-align: left; }
 
     .modal-header {
@@ -574,7 +575,7 @@
     .close-btn:hover { border-color: var(--magenta); color: #fff; }
 
     .modal-title {
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: 900;
       letter-spacing: 2px;
       color: var(--cyan);
@@ -582,7 +583,7 @@
     }
 
     .modal-sub {
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       color: var(--muted);
       margin-bottom: 14px;
     }
@@ -655,32 +656,33 @@
       color: var(--muted);
     }
 
-    /* Wheel Canvas */
+    /* Larger 3-Tier Wheel Stage */
     .wheel-stage {
       position: relative;
-      width: 340px;
-      height: 340px;
-      margin: 0 auto 16px;
+      width: min(480px, 84vw);
+      height: min(480px, 84vw);
+      margin: 6px auto 18px;
     }
 
     .wheel-pointer {
       position: absolute;
-      top: -10px;
+      top: -12px;
       left: 50%;
       transform: translateX(-50%);
       width: 0;
       height: 0;
-      border-left: 12px solid transparent;
-      border-right: 12px solid transparent;
-      border-top: 22px solid var(--gold);
-      filter: drop-shadow(0 0 8px var(--gold));
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 28px solid var(--gold);
+      filter: drop-shadow(0 0 10px var(--gold));
       z-index: 5;
     }
 
     canvas#wheelCanvas {
-      width: 340px;
-      height: 340px;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
+      display: block;
     }
 
     /* Pick-Me Grid */
@@ -771,15 +773,15 @@
       </div>
     </div>
 
-    <!-- Progressive Jackpots (All 4 Scale Dynamically with Total Bet) -->
+    <!-- Progressive Jackpots (Rebalanced: Mini 10x, Minor 25x, Major 50x+, Grand 100x+) -->
     <div class="jackpots">
       <div class="jp-box grand">
-        <div class="jp-label">GRAND (500X+)</div>
-        <div class="jp-val" id="jpGrand">$5,000</div>
+        <div class="jp-label">GRAND (100X+)</div>
+        <div class="jp-val" id="jpGrand">$1,000</div>
       </div>
       <div class="jp-box major">
-        <div class="jp-label">MAJOR (100X+)</div>
-        <div class="jp-val" id="jpMajor">$1,000</div>
+        <div class="jp-label">MAJOR (50X+)</div>
+        <div class="jp-val" id="jpMajor">$500</div>
       </div>
       <div class="jp-box minor">
         <div class="jp-label">MINOR (25X)</div>
@@ -885,19 +887,19 @@
       <div class="pt-rules">
         • <strong>243 Ways to Win:</strong> Matching symbols on 3+ consecutive reels from left to right pay regardless of row position. Multiple matches on a reel multiply your combo count.<br>
         • <strong>Cascading Multipliers:</strong> Winning symbols clear and new ones drop in. Each consecutive cascade steps up the win multiplier (<strong>1X → 2X → 3X → 4X → 5X</strong>).<br>
-        • <strong>Neon Vault & Scaled Jackpots:</strong> Orbs and Wheel symbols slowly charge the Neon Vault. At 100%, pick tiles to match 3 Jackpots. All 4 Jackpots scale live with your Total Bet (Mini 10x, Minor 25x, Major 100x+, Grand 500x+).
+        • <strong>Neon Vault & Scaled Jackpots:</strong> Orbs and Wheel symbols slowly charge the Neon Vault. At 100%, pick tiles to match 3 Jackpots. All 4 Jackpots scale live with your Total Bet (Mini 10x, Minor 25x, Major 50x+, Grand 100x+).
       </div>
     </div>
   </div>
 
   <!-- 3-TIER CONCENTRIC BONUS WHEEL MODAL -->
   <div class="modal-backdrop" id="wheelModal">
-    <div class="modal-card">
+    <div class="modal-card wheel-card">
       <div class="modal-title">3-TIER NEON WHEEL</div>
       <div class="modal-sub" id="wheelStatus">Spin the Outer Ring — land on LEVEL UP to advance inward!</div>
       <div class="wheel-stage">
         <div class="wheel-pointer"></div>
-        <canvas id="wheelCanvas" width="340" height="340"></canvas>
+        <canvas id="wheelCanvas" width="480" height="480"></canvas>
       </div>
       <button class="spin-btn" style="width:100%;" id="wheelSpinBtn">SPIN OUTER RING</button>
     </div>
@@ -1017,7 +1019,6 @@
       let enabled = true;
       let noiseBuffer = null;
 
-      // Active loops & interruptible win audio tracking
       let spinWhirSource = null;
       let spinWhirGain = null;
       let ratchetTimer = null;
@@ -1088,7 +1089,6 @@
         const c = ensureContext();
         const now = c.currentTime;
 
-        // 150-400 Hz bandpass-filtered continuous reel whir
         const src = c.createBufferSource();
         src.buffer = noiseBuffer;
         src.loop = true;
@@ -1110,7 +1110,6 @@
         spinWhirSource = src;
         spinWhirGain = gain;
 
-        // 12 ticks/sec rhythmic mechanical ratchet cadence
         ratchetTimer = setInterval(() => {
           if (!enabled) return;
           playEnvTone({ freq: 720, endFreq: 420, type: 'triangle', dur: 0.028, vol: 0.032, attack: 0.002 });
@@ -1143,11 +1142,9 @@
         const c = ensureContext();
         const now = c.currentTime;
 
-        // Low-end mechanical thud (60-120 Hz pitch-drop sine)
         const baseFreq = 115 - reelIndex * 4;
         playEnvTone({ freq: baseFreq, endFreq: 55, type: 'sine', dur: 0.11, vol: 0.22, attack: 0.003 });
 
-        // Crisp 1-3 kHz mechanical brake snap (bandpass noise burst)
         const snap = c.createBufferSource();
         snap.buffer = noiseBuffer;
         const bp = c.createBiquadFilter();
@@ -1169,7 +1166,6 @@
 
       function playSpecialSymbolHit(hitCount = 1) {
         if (!enabled) return;
-        // Pitch-escalating C Major resonant bell/chord: C5 -> E5 -> G5 -> C6 -> E6
         const scale = [523.25, 659.25, 783.99, 1046.5, 1318.5];
         const root = scale[Math.min(scale.length - 1, Math.max(0, hitCount - 1))];
         playEnvTone({ freq: root, type: 'triangle', dur: 0.34, vol: 0.15, attack: 0.005 });
@@ -1179,7 +1175,6 @@
       function playBonusTease(durationMs = 1100) {
         if (!enabled) return;
         const durSec = Math.max(0.5, durationMs / 1000);
-        // Pitch-bent rising synth swell
         playEnvTone({ freq: 220, endFreq: 740, type: 'sawtooth', dur: durSec, vol: 0.065, attack: 0.05 });
         playEnvTone({ freq: 330, endFreq: 1110, type: 'sine', dur: durSec, vol: 0.06, attack: 0.05 });
       }
@@ -1187,25 +1182,21 @@
       function playWinFanfare(tier = 'small') {
         if (!enabled) return;
         if (tier === 'small') {
-          // Quick 3-note ascending C Major chime
           [523.25, 659.25, 783.99].forEach((f, i) => {
             playEnvTone({ freq: f, type: 'triangle', dur: 0.22, vol: 0.12, delay: i * 0.07, trackAsWin: true });
           });
         } else if (tier === 'medium') {
-          // Full C Major arpeggio + bright harmonic tail
           [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
             playEnvTone({ freq: f, type: 'triangle', dur: 0.32, vol: 0.13, delay: i * 0.075, trackAsWin: true });
             playEnvTone({ freq: f * 2, type: 'sine', dur: 0.24, vol: 0.05, delay: i * 0.075, trackAsWin: true });
           });
         } else {
-          // Big / Mega / Epic: Layered sawtooth brass stabs + shimmering high-octave bells
           const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0];
           notes.forEach((f, i) => {
             const d = i * 0.075;
             playEnvTone({ freq: f, type: 'triangle', dur: 0.45, vol: 0.13, delay: d, trackAsWin: true });
             playEnvTone({ freq: f * 0.5, type: 'sawtooth', dur: 0.38, vol: 0.06, delay: d, trackAsWin: true });
           });
-          // Celebratory brass chord swell
           [261.63, 329.63, 392.0, 523.25].forEach(f => {
             playEnvTone({ freq: f, type: 'sawtooth', dur: 0.75, vol: 0.045, attack: 0.04, delay: 0.45, trackAsWin: true });
           });
@@ -1311,13 +1302,14 @@
     const fmt = n => '$' + Math.floor(n).toLocaleString();
     const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+    // Rebalanced Jackpots: Mini 10x, Minor 25x, Major 50x+, Grand 100x+
     function getJackpots() {
       const bet = totalBet();
       return {
         mini:  bet * 10,
         minor: bet * 25,
-        major: bet * 100 + state.progMajor,
-        grand: bet * 500 + state.progGrand
+        major: bet * 50 + state.progMajor,
+        grand: bet * 100 + state.progGrand
       };
     }
 
@@ -1383,7 +1375,6 @@
         $('winBanner').innerHTML = `${prefixText} <span class="win-amount">${fmt(currentWin)}</span>${suffixText}`;
         $('bankrollVal').textContent = fmt(currentBank);
 
-        // 10-14 metallic ticks/sec synced to counting display
         if (now - lastTickTime > 78 && progress < 0.98) {
           AudioEngine.playRollupTick(tickCount++);
           lastTickTime = now;
@@ -1654,7 +1645,6 @@
     async function spin() {
       if (state.spinning) return;
 
-      // Immediately interrupt any lingering win fanfare or credit rollup from previous spin
       cancelActiveRollup();
       AudioEngine.stopActiveWinAudio();
 
@@ -1779,7 +1769,6 @@
         cascadeMult = Math.min(5, cascadeMult + 1);
       }
 
-      // Credit Win with Animated Rollup & Tiered Fanfare
       if (totalSpinWin > 0) {
         const ratio = totalSpinWin / bet;
         const tierLabel = ratio >= 25 ? 'EPIC WIN!!' : ratio >= 10 ? 'MEGA WIN!' : ratio >= 5 ? 'BIG WIN!' : 'WIN';
@@ -1868,11 +1857,11 @@
       return { winAmt: finalWin, winCoords, winPaths };
     }
 
-    // ==================== 3-TIER CONCENTRIC BONUS WHEEL ====================
+    // ==================== LARGER 3-TIER CONCENTRIC BONUS WHEEL ====================
     const WHEEL_RINGS = [
-      { name: 'OUTER RING', radius: 162, segs: ['2X', 'LEVEL UP', '5X', 'MINI', '3X', 'LEVEL UP', '8X', '4X'] },
-      { name: 'MIDDLE RING', radius: 112, segs: ['10X', 'LEVEL UP', 'MINOR', '15X', 'LEVEL UP', '20X'] },
-      { name: 'INNER CORE', radius: 64,  segs: ['MAJOR', '50X', 'GRAND', '30X'] }
+      { name: 'OUTER RING',  radius: 232, inner: 162, fontSize: 15, segs: ['2X', 'LEVEL UP', '5X', 'MINI', '3X', 'LEVEL UP', '8X', '4X'] },
+      { name: 'MIDDLE RING', radius: 162, inner: 98,  fontSize: 14, segs: ['10X', 'LEVEL UP', 'MINOR', '15X', 'LEVEL UP', '20X'] },
+      { name: 'INNER CORE',  radius: 98,  inner: 26,  fontSize: 13, segs: ['MAJOR', '50X', 'GRAND', '30X'] }
     ];
     let wheelTierIdx = 0;
     let wheelAngles = [0, 0, 0];
@@ -1881,13 +1870,14 @@
     function drawWheel() {
       const canvas = $('wheelCanvas');
       const ctx = canvas.getContext('2d');
-      const cx = 170, cy = 170;
-      ctx.clearRect(0, 0, 340, 340);
+      const cx = 240, cy = 240;
+      ctx.clearRect(0, 0, 480, 480);
 
       WHEEL_RINGS.forEach((ring, rIdx) => {
         const count = ring.segs.length;
         const arc = (Math.PI * 2) / count;
         const active = rIdx === wheelTierIdx;
+        const midRadius = (ring.radius + ring.inner) / 2;
 
         for (let i = 0; i < count; i++) {
           const start = wheelAngles[rIdx] + i * arc - Math.PI / 2;
@@ -1901,30 +1891,37 @@
           const isUp = txt === 'LEVEL UP';
           const isJP = ['MINI', 'MINOR', 'MAJOR', 'GRAND'].includes(txt);
           ctx.fillStyle = isUp ? '#ff007f' : isJP ? '#ffd100' : (i % 2 === 0 ? '#121b30' : '#1b2744');
-          if (!active) ctx.globalAlpha = 0.45;
+          ctx.globalAlpha = active ? 1 : 0.45;
           ctx.fill();
           ctx.globalAlpha = 1;
-          ctx.strokeStyle = active ? '#00f0ff' : 'rgba(255,255,255,0.15)';
-          ctx.lineWidth = active ? 2 : 1;
+          ctx.strokeStyle = active ? '#00f0ff' : 'rgba(255,255,255,0.18)';
+          ctx.lineWidth = active ? 2.5 : 1.2;
           ctx.stroke();
 
+          // Bold, centered label inside each ring band
           ctx.save();
           ctx.translate(cx, cy);
           ctx.rotate(start + arc / 2);
-          ctx.textAlign = 'right';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `900 ${ring.fontSize}px Montserrat`;
           ctx.fillStyle = isJP ? '#070a12' : '#ffffff';
-          ctx.font = `800 ${rIdx === 2 ? 10 : 11}px Montserrat`;
-          ctx.fillText(txt, ring.radius - 10, 4);
+          if (!isJP) {
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+            ctx.shadowBlur = 4;
+          }
+          ctx.fillText(txt, midRadius, 0);
           ctx.restore();
         }
       });
 
+      // Center Hub
       ctx.beginPath();
-      ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 26, 0, Math.PI * 2);
       ctx.fillStyle = '#070a12';
       ctx.fill();
       ctx.strokeStyle = '#00f0ff';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.5;
       ctx.stroke();
     }
 
@@ -1961,7 +1958,6 @@
         wheelAngles[wheelTierIdx] = startAngle + (targetAngle - startAngle) * ease;
         drawWheel();
 
-        // Sync mechanical peg ticks to wheel wedge crossings
         const segPassed = Math.floor(wheelAngles[wheelTierIdx] / segArc);
         if (segPassed !== lastSegPassed) {
           lastSegPassed = segPassed;
