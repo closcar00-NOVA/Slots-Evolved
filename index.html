@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEON PULSE // Slimline Slots</title>
+  <title>NEON PULSE // 5x5 Slimline Slots</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -16,10 +16,12 @@
       --magenta: #ff007f;
       --gold: #ffd100;
       --green: #00ff88;
+      --orange: #ff8c00;
+      --purple: #b84dff;
       --text: #f1f5f9;
       --muted: #8492a6;
       --border: rgba(255, 255, 255, 0.08);
-      --cell-h: 118px;
+      --cell-h: 78px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
@@ -33,7 +35,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
       overflow-x: hidden;
     }
 
@@ -44,7 +46,7 @@
       background: var(--panel);
       border: 1px solid rgba(0, 240, 255, 0.3);
       border-radius: 16px;
-      padding: 16px 18px;
+      padding: 14px 16px;
       box-shadow: 0 0 35px rgba(0, 240, 255, 0.08), inset 0 0 20px rgba(0, 0, 0, 0.6);
       position: relative;
       transition: transform 0.08s ease;
@@ -66,17 +68,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       font-weight: 900;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       letter-spacing: 3px;
       line-height: 1;
     }
@@ -93,7 +95,7 @@
 
     .top-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
       flex-wrap: wrap;
     }
@@ -103,10 +105,10 @@
       border: 1px solid var(--border);
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 1px;
-      padding: 6px 12px;
+      letter-spacing: 0.8px;
+      padding: 6px 10px;
       border-radius: 20px;
       cursor: pointer;
       transition: all 0.2s;
@@ -133,37 +135,37 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .jp-box {
       background: rgba(7, 10, 18, 0.75);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 8px;
+      padding: 6px 8px;
       text-align: center;
       position: relative;
       overflow: hidden;
     }
 
-    .jp-box.grand { border-color: rgba(255, 209, 0, 0.5); box-shadow: inset 0 0 14px rgba(255, 209, 0, 0.08); }
-    .jp-box.major { border-color: rgba(255, 0, 127, 0.45); }
-    .jp-box.minor { border-color: rgba(0, 240, 255, 0.4); }
-    .jp-box.mini  { border-color: rgba(0, 255, 136, 0.35); }
+    .jp-box.grand { border-color: rgba(255, 209, 0, 0.55); box-shadow: inset 0 0 14px rgba(255, 209, 0, 0.08); }
+    .jp-box.major { border-color: rgba(255, 0, 127, 0.5); }
+    .jp-box.minor { border-color: rgba(184, 77, 255, 0.55); }
+    .jp-box.mini  { border-color: rgba(255, 140, 0, 0.55); }
 
     .jp-label {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 800;
       letter-spacing: 1.5px;
       margin-bottom: 2px;
     }
     .grand .jp-label { color: var(--gold); }
     .major .jp-label { color: var(--magenta); }
-    .minor .jp-label { color: var(--cyan); }
-    .mini  .jp-label { color: var(--green); }
+    .minor .jp-label { color: var(--purple); }
+    .mini  .jp-label { color: var(--orange); }
 
     .jp-val {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       color: #fff;
       font-variant-numeric: tabular-nums;
@@ -175,11 +177,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       background: rgba(7, 10, 18, 0.6);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 12px;
+      padding: 6px 12px;
     }
 
     .vault-wrap {
@@ -190,7 +192,7 @@
     }
 
     .vault-title {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 1.2px;
       color: var(--gold);
@@ -215,7 +217,7 @@
     }
 
     .cascade-badge {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 1px;
       padding: 4px 10px;
@@ -226,7 +228,7 @@
       white-space: nowrap;
     }
 
-    /* 5x3 Traditional Spinning Reel Frame (3x Thicker & Brighter Border) */
+    /* 5x5 Traditional Spinning Reel Frame */
     .reel-frame {
       background: #050810;
       border: 3px solid rgba(0, 245, 255, 0.8);
@@ -256,9 +258,9 @@
       gap: 4px;
     }
 
-    /* Clipped Viewport per Reel */
+    /* Clipped Viewport per Reel (5 Rows High) */
     .reel-col {
-      height: calc(var(--cell-h) * 3);
+      height: calc(var(--cell-h) * 5);
       overflow: hidden;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.015);
@@ -286,10 +288,10 @@
     }
 
     .reel-strip.blur-motion .sym-svg-wrap {
-      filter: blur(1.4px);
+      filter: blur(1.2px);
     }
 
-    /* Tight-Padded Symbol Tile with Crisp White Border & Recessed Depth */
+    /* Compact 5x5 Symbol Tile with Crisp White Border & Recessed Depth */
     .cell {
       height: var(--cell-h);
       padding: 2px;
@@ -303,8 +305,8 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        inset 0 -8px 14px rgba(0, 0, 0, 0.45);
-      border-radius: 7px;
+        inset 0 -6px 10px rgba(0, 0, 0, 0.45);
+      border-radius: 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -316,7 +318,7 @@
 
     .cell.win .cell-inner {
       border-color: var(--gold);
-      box-shadow: 0 0 16px rgba(255, 209, 0, 0.6), inset 0 0 14px rgba(255, 209, 0, 0.25);
+      box-shadow: 0 0 14px rgba(255, 209, 0, 0.6), inset 0 0 12px rgba(255, 209, 0, 0.25);
       transform: scale(1.03);
       z-index: 2;
     }
@@ -324,13 +326,13 @@
     .cell.wild-expanded .cell-inner {
       border-color: var(--cyan);
       background: linear-gradient(180deg, rgba(0,240,255,0.24), rgba(0,240,255,0.06));
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.5);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.5);
     }
 
-    /* Custom Neon Wireframe SVG Container with Elevated Depth Shadow */
+    /* Scaled Neon Wireframe SVG Container */
     .sym-svg-wrap {
-      width: 78px;
-      height: 78px;
+      width: 50px;
+      height: 50px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -344,47 +346,48 @@
     }
 
     /* Dual-Layer Depth: Dark Contact Shadow + Color-Matched Neon Bloom */
-    .cell[data-sym="SEVEN"] .sym-svg   { filter: drop-shadow(0 5px 4px rgba(0,0,0,0.85)) drop-shadow(0 0 7px rgba(255, 209, 0, 0.7)); }
-    .cell[data-sym="DIAMOND"] .sym-svg { filter: drop-shadow(0 5px 4px rgba(0,0,0,0.85)) drop-shadow(0 0 7px rgba(0, 240, 255, 0.7)); }
-    .cell[data-sym="BOLT"] .sym-svg    { filter: drop-shadow(0 5px 4px rgba(0,0,0,0.85)) drop-shadow(0 0 7px rgba(255, 215, 0, 0.65)); }
-    .cell[data-sym="CHERRY"] .sym-svg  { filter: drop-shadow(0 5px 4px rgba(0,0,0,0.85)) drop-shadow(0 0 7px rgba(255, 0, 127, 0.7)); }
-    .cell[data-sym="BAR"] .sym-svg     { filter: drop-shadow(0 5px 4px rgba(0,0,0,0.85)) drop-shadow(0 0 7px rgba(168, 85, 247, 0.7)); }
-    .cell[data-sym="ACE"] .sym-svg     { filter: drop-shadow(0 5px 4px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(255, 77, 141, 0.65)); }
-    .cell[data-sym="KING"] .sym-svg    { filter: drop-shadow(0 5px 4px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(255, 209, 0, 0.6)); }
-    .cell[data-sym="QUEEN"] .sym-svg   { filter: drop-shadow(0 5px 4px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(192, 132, 252, 0.65)); }
-    .cell[data-sym="JACK"] .sym-svg    { filter: drop-shadow(0 5px 4px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(56, 189, 248, 0.65)); }
-    .cell[data-sym="WILD"] .sym-svg    { filter: drop-shadow(0 5px 4px rgba(0,0,0,0.85)) drop-shadow(0 0 9px rgba(0, 240, 255, 0.85)); }
-    .cell[data-sym="MYST"] .sym-svg    { filter: drop-shadow(0 5px 4px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(0, 255, 136, 0.75)); }
-    .cell[data-sym="WHEEL"] .sym-svg   { filter: drop-shadow(0 5px 4px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(255, 209, 0, 0.8)); }
-    .cell[data-sym="ORB"] .sym-svg     { filter: drop-shadow(0 5px 4px rgba(0,0,0,0.85)) drop-shadow(0 0 9px rgba(255, 0, 127, 0.85)); }
+    .cell[data-sym="SEVEN"] .sym-svg   { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(255, 209, 0, 0.7)); }
+    .cell[data-sym="DIAMOND"] .sym-svg { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(0, 240, 255, 0.7)); }
+    .cell[data-sym="BOLT"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(255, 215, 0, 0.65)); }
+    .cell[data-sym="CHERRY"] .sym-svg  { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(255, 0, 127, 0.7)); }
+    .cell[data-sym="BAR"] .sym-svg     { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(168, 85, 247, 0.7)); }
+    .cell[data-sym="ACE"] .sym-svg     { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 5px rgba(255, 77, 141, 0.65)); }
+    .cell[data-sym="KING"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 5px rgba(255, 209, 0, 0.6)); }
+    .cell[data-sym="QUEEN"] .sym-svg   { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 5px rgba(192, 132, 252, 0.65)); }
+    .cell[data-sym="JACK"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 5px rgba(56, 189, 248, 0.65)); }
+    .cell[data-sym="WILD"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(0, 240, 255, 0.85)); }
+    .cell[data-sym="MYST"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 7px rgba(0, 255, 136, 0.75)); }
+    .cell[data-sym="WHEEL"] .sym-svg   { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 7px rgba(255, 209, 0, 0.8)); }
+    .cell[data-sym="ORB"] .sym-svg     { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(255, 0, 127, 0.85)); }
 
     .cell.win .sym-svg-wrap {
       transform: scale(1.06);
     }
 
     .sym-tag {
-      font-size: 0.6rem;
+      font-size: 0.54rem;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       color: var(--muted);
       margin-top: 1px;
+      line-height: 1;
     }
 
     .cell[data-sym="WILD"] .sym-tag  { color: var(--cyan); }
     .cell[data-sym="WHEEL"] .sym-tag { color: var(--gold); }
-    .cell[data-sym="ORB"] .sym-tag   { color: var(--magenta); font-size: 0.7rem; }
+    .cell[data-sym="ORB"] .sym-tag   { color: var(--magenta); font-size: 0.62rem; }
     .cell[data-sym="MYST"] .sym-tag  { color: var(--green); }
 
     /* Win Announcement Strip */
     .win-banner {
-      min-height: 34px;
-      margin: 10px 0;
+      min-height: 30px;
+      margin: 8px 0;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       letter-spacing: 1.5px;
       color: var(--gold);
@@ -411,19 +414,19 @@
       background: rgba(7, 10, 18, 0.75);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 8px 12px;
     }
 
     .stat-label {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 700;
       letter-spacing: 1.5px;
       color: var(--muted);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .stat-val {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: #fff;
       font-variant-numeric: tabular-nums;
@@ -437,8 +440,8 @@
     }
 
     .step-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       border: 1px solid rgba(0, 240, 255, 0.35);
       background: var(--panel-light);
@@ -481,7 +484,7 @@
     }
 
     .spin-btn {
-      height: 54px;
+      height: 52px;
       border-radius: 12px;
       border: 1px solid var(--cyan);
       background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(255, 0, 127, 0.22));
@@ -504,22 +507,6 @@
       opacity: 0.45;
       cursor: not-allowed;
     }
-
-    /* Dev / Feature Test Bar */
-    .dev-bar {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .dev-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 
     /* Modals */
     .modal-backdrop {
@@ -615,8 +602,8 @@
     }
 
     .pt-icon {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -696,14 +683,15 @@
     .pick-tile {
       aspect-ratio: 1;
       background: var(--panel-light);
-      border: 1px solid rgba(0, 240, 255, 0.3);
+      border: 1px solid rgba(0, 240, 255, 0.25);
       border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -713,45 +701,49 @@
       transform: translateY(-2px);
     }
 
-    .pick-tile.revealed { cursor: default; }
+    .pick-tile.revealed {
+      cursor: default;
+      border-width: 2px;
+      font-weight: 900;
+    }
 
-    /* Hold & Spin Grid */
+    /* 5x5 Hold & Spin Grid */
     .hs-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin: 14px 0;
+      gap: 6px;
+      margin: 12px 0;
     }
 
     .hs-cell {
       aspect-ratio: 1;
       background: #080c16;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.78rem;
-      gap: 2px;
+      font-size: 0.7rem;
+      gap: 1px;
     }
 
     .hs-cell.filled {
       border-color: var(--magenta);
       background: radial-gradient(circle, rgba(255,0,127,0.32), rgba(14,20,36,0.95));
       color: var(--gold);
-      box-shadow: 0 0 12px rgba(255, 0, 127, 0.45);
+      box-shadow: 0 0 10px rgba(255, 0, 127, 0.45);
     }
 
-    .hs-orb-icon { width: 34px; height: 34px; }
+    .hs-orb-icon { width: 28px; height: 28px; }
 
     @media (max-width: 720px) {
-      :root { --cell-h: 88px; }
+      :root { --cell-h: 64px; }
       .jackpots { grid-template-columns: repeat(2, 1fr); }
       .controls { grid-template-columns: 1fr 1fr; }
-      .sym-svg-wrap { width: 58px; height: 58px; }
-      .sym-tag { font-size: 0.52rem; }
+      .sym-svg-wrap { width: 40px; height: 40px; }
+      .sym-tag { font-size: 0.48rem; }
       .pt-grid { grid-template-columns: repeat(2, 1fr); }
       .pt-features { grid-template-columns: 1fr; }
     }
@@ -770,26 +762,28 @@
         <button class="pill-btn gold-outline" id="btnPaytable">PAYTABLE & RULES</button>
         <button class="pill-btn active" id="btnSound">SOUND: ON</button>
         <button class="pill-btn" id="btnAuto">AUTO: OFF</button>
+        <button class="pill-btn" id="btnRefill">+$25K</button>
+        <button class="pill-btn" id="btnReset">RESET</button>
       </div>
     </div>
 
-    <!-- Progressive Jackpots (Rebalanced: Mini 10x, Minor 25x, Major 50x+, Grand 100x+) -->
+    <!-- Progressive Jackpots (Mini 5x, Minor 10x, Major 15x+, Grand 25x+) -->
     <div class="jackpots">
       <div class="jp-box grand">
-        <div class="jp-label">GRAND (100X+)</div>
-        <div class="jp-val" id="jpGrand">$1,000</div>
+        <div class="jp-label">GRAND (25X+)</div>
+        <div class="jp-val" id="jpGrand">$250</div>
       </div>
       <div class="jp-box major">
-        <div class="jp-label">MAJOR (50X+)</div>
-        <div class="jp-val" id="jpMajor">$500</div>
+        <div class="jp-label">MAJOR (15X+)</div>
+        <div class="jp-val" id="jpMajor">$150</div>
       </div>
       <div class="jp-box minor">
-        <div class="jp-label">MINOR (25X)</div>
-        <div class="jp-val" id="jpMinor">$250</div>
+        <div class="jp-label">MINOR (10X)</div>
+        <div class="jp-val" id="jpMinor">$100</div>
       </div>
       <div class="jp-box mini">
-        <div class="jp-label">MINI (10X)</div>
-        <div class="jp-val" id="jpMini">$100</div>
+        <div class="jp-label">MINI (5X)</div>
+        <div class="jp-val" id="jpMini">$50</div>
       </div>
     </div>
 
@@ -803,14 +797,14 @@
       <div class="cascade-badge" id="cascadeBadge">CASCADE 1X</div>
     </div>
 
-    <!-- 5x3 Traditional Spinning Reel Grid -->
+    <!-- 5x5 Traditional Spinning Reel Grid -->
     <div class="reel-frame" id="reelFrame">
       <svg class="payline-svg" id="paylineSvg"></svg>
       <div class="reel-grid" id="reelGrid"></div>
     </div>
 
     <!-- Win Announcement -->
-    <div class="win-banner" id="winBanner">READY TO SPIN // 243 WAYS + CASCADES</div>
+    <div class="win-banner" id="winBanner">READY TO SPIN // 3,125 WAYS + CASCADES</div>
 
     <!-- Controls Deck -->
     <div class="controls">
@@ -836,18 +830,6 @@
 
       <button class="spin-btn" id="spinBtn">SPIN</button>
     </div>
-
-    <!-- Discreet Feature Tester -->
-    <div class="dev-bar">
-      <span>FEATURE TESTER (INSTANT TRIGGERS)</span>
-      <div class="dev-btns">
-        <button class="pill-btn" id="testReset">RESET WINS</button>
-        <button class="pill-btn" id="testWheel">3-TIER WHEEL</button>
-        <button class="pill-btn" id="testHold">HOLD & SPIN</button>
-        <button class="pill-btn" id="testPick">PICK-ME VAULT</button>
-        <button class="pill-btn" id="testRefill">+$25,000</button>
-      </div>
-    </div>
   </div>
 
   <!-- PAYTABLE & RULES MODAL -->
@@ -868,7 +850,7 @@
       <div class="pt-features">
         <div class="pt-feat">
           <strong>EXPANDING WILD</strong>
-          Substitutes for all paying symbols. Landing on Reel 2 or 3 expands to fill the entire reel for that cascade.
+          Substitutes for all paying symbols. Landing on Reel 3 expands to fill the entire 5-tile column for that cascade.
         </div>
         <div class="pt-feat">
           <strong>MYSTERY SYMBOL</strong>
@@ -876,19 +858,19 @@
         </div>
         <div class="pt-feat">
           <strong>3-TIER NEON WHEEL</strong>
-          Land 3+ Wheel symbols anywhere to spin the concentric 3-ring wheel. Hit LEVEL UP to advance toward the Grand Jackpot.
+          Land 4+ Wheel symbols anywhere to spin the concentric 3-ring wheel. Hit LEVEL UP to advance toward the Grand Jackpot.
         </div>
         <div class="pt-feat">
           <strong>CASH LINK (HOLD & SPIN)</strong>
-          Land 4+ Neon Orbs anywhere to lock them for 3 respins. Every new orb resets respins to 3; filling all 15 awards the Grand Jackpot.
+          Land 6+ Neon Orbs anywhere to lock them for 3 respins on the 5×5 board. Every new orb resets respins to 3; filling all 25 awards the Grand Jackpot.
         </div>
       </div>
 
-      <div class="pt-section-title">243-Ways, Cascades & Scaled Jackpots</div>
+      <div class="pt-section-title">3,125-Ways, Cascades & Scaled Jackpots</div>
       <div class="pt-rules">
-        • <strong>243 Ways to Win:</strong> Matching symbols on 3+ consecutive reels from left to right pay regardless of row position. Multiple matches on a reel multiply your combo count.<br>
+        • <strong>3,125 Ways to Win:</strong> Matching symbols on 3+ consecutive reels from left to right pay regardless of row position. Multiple matches on a reel multiply your combo count.<br>
         • <strong>Cascading Multipliers:</strong> Winning symbols clear and new ones drop in. Each consecutive cascade steps up the win multiplier (<strong>1X → 2X → 3X → 4X → 5X</strong>).<br>
-        • <strong>Neon Vault & Scaled Jackpots:</strong> Orbs and Wheel symbols slowly charge the Neon Vault. At 100%, pick tiles to match 3 Jackpots. All 4 Jackpots scale live with your Total Bet (Mini 10x, Minor 25x, Major 50x+, Grand 100x+).
+        • <strong>Neon Vault & Scaled Jackpots:</strong> Orbs and Wheel symbols slowly charge the Neon Vault. At 100%, pick tiles to match 3 Jackpots. All 4 Jackpots scale live with your Total Bet (Mini 5x, Minor 10x, Major 15x+, Grand 25x+).
       </div>
     </div>
   </div>
@@ -910,7 +892,7 @@
   <div class="modal-backdrop" id="holdModal">
     <div class="modal-card">
       <div class="modal-title" style="color:var(--magenta);">CASH LINK // HOLD & SPIN</div>
-      <div class="modal-sub" id="holdStatus">3 Respins Left — Fill all 15 orbs for the GRAND JACKPOT!</div>
+      <div class="modal-sub" id="holdStatus">3 Respins Left — Fill all 25 orbs for the GRAND JACKPOT!</div>
       <div class="hs-grid" id="hsGrid"></div>
       <button class="spin-btn" style="width:100%;" id="holdSpinBtn">RESPIN (3 LEFT)</button>
     </div>
@@ -1263,9 +1245,12 @@
       };
     })();
 
-    // ==================== ENTERTAINMENT-BALANCED SYMBOLS ====================
-    const BASE_SCALAR = 0.06;
-    const ORB_TRIGGER_COUNT = 4;
+    // ==================== 5x5 (3,125-WAYS) BALANCED MATH ====================
+    const COLS = 5;
+    const ROWS = 5;
+    const BASE_SCALAR = 0.025;
+    const WHEEL_TRIGGER_COUNT = 4;
+    const ORB_TRIGGER_COUNT = 6;
 
     const SYMBOLS = [
       { id: 'SEVEN',   label: 'NEON 7',  pay: 16,  weight: 5 },
@@ -1284,7 +1269,7 @@
     ];
 
     const SPECIAL_IDS = new Set(['WILD', 'WHEEL', 'ORB', 'MYST']);
-    const COMBO_COLORS = ['#ffd100', '#00f0ff', '#ff007f', '#00ff88', '#a855f7'];
+    const COMBO_COLORS = ['#ffd100', '#00f0ff', '#ff007f', '#00ff88', '#b84dff'];
 
     const state = {
       bankroll: Number(localStorage.getItem('np_bankroll')) || 5000,
@@ -1293,7 +1278,7 @@
       vault: Number(localStorage.getItem('np_vault')) || 20,
       spinning: false,
       auto: false,
-      grid: Array.from({ length: 5 }, () => Array(3).fill(null)),
+      grid: Array.from({ length: COLS }, () => Array(ROWS).fill(null)),
       progGrand: 0,
       progMajor: 0
     };
@@ -1303,14 +1288,14 @@
     const fmt = n => '$' + Math.floor(n).toLocaleString();
     const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-    // Rebalanced Jackpots: Mini 10x, Minor 25x, Major 50x+, Grand 100x+
+    // Rebalanced Jackpots: Mini 5x, Minor 10x, Major 15x+, Grand 25x+
     function getJackpots() {
       const bet = totalBet();
       return {
-        mini:  bet * 10,
-        minor: bet * 25,
-        major: bet * 50 + state.progMajor,
-        grand: bet * 100 + state.progGrand
+        mini:  bet * 5,
+        minor: bet * 10,
+        major: bet * 15 + state.progMajor,
+        grand: bet * 25 + state.progGrand
       };
     }
 
@@ -1485,7 +1470,7 @@
       const defs = document.createElementNS(ns, 'defs');
       defs.innerHTML = `
         <filter id="lineGlow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="2.2" result="blur" />
+          <feGaussianBlur stdDeviation="2" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
@@ -1493,10 +1478,13 @@
         </filter>`;
       svg.appendChild(defs);
 
-      const total = paths.length;
-      paths.forEach((pathObj, idx) => {
+      // Cap rendered overlay lines to 12 cleanest paths on 5x5 so it stays sleek
+      const visiblePaths = paths.slice(0, 12);
+      const total = visiblePaths.length;
+
+      visiblePaths.forEach((pathObj, idx) => {
         const color = COMBO_COLORS[idx % COMBO_COLORS.length];
-        const offsetY = total > 1 ? (idx - (total - 1) / 2) * 3.5 : 0;
+        const offsetY = total > 1 ? (idx - (total - 1) / 2) * 2.2 : 0;
 
         const pts = pathObj.coords.map(([c, r]) => {
           const el = $(`cell-${c}-${r}`);
@@ -1511,8 +1499,8 @@
         poly.setAttribute('points', pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
         poly.setAttribute('fill', 'none');
         poly.setAttribute('stroke', color);
-        poly.setAttribute('stroke-width', '2.5');
-        poly.setAttribute('stroke-opacity', '0.58');
+        poly.setAttribute('stroke-width', '2.2');
+        poly.setAttribute('stroke-opacity', '0.52');
         poly.setAttribute('stroke-linecap', 'round');
         poly.setAttribute('stroke-linejoin', 'round');
         poly.setAttribute('filter', 'url(#lineGlow)');
@@ -1522,15 +1510,15 @@
           const dot = document.createElementNS(ns, 'circle');
           dot.setAttribute('cx', p.x.toFixed(1));
           dot.setAttribute('cy', p.y.toFixed(1));
-          dot.setAttribute('r', '3.5');
+          dot.setAttribute('r', '3');
           dot.setAttribute('fill', color);
-          dot.setAttribute('fill-opacity', '0.72');
+          dot.setAttribute('fill-opacity', '0.68');
           svg.appendChild(dot);
         });
       });
     }
 
-    // ==================== REEL RENDERING & VERTICAL SPIN ENGINE ====================
+    // ==================== REEL RENDERING & VERTICAL SPIN ENGINE (5x5) ====================
     function pickSymbol() {
       const totalW = SYMBOLS.reduce((a, s) => a + s.weight, 0);
       let r = Math.random() * totalW;
@@ -1568,7 +1556,7 @@
     function buildGridDOM() {
       const container = $('reelGrid');
       container.innerHTML = '';
-      for (let c = 0; c < 5; c++) {
+      for (let c = 0; c < COLS; c++) {
         const col = document.createElement('div');
         col.className = 'reel-col';
         col.id = `col-${c}`;
@@ -1577,7 +1565,7 @@
         strip.className = 'reel-strip';
         strip.id = `strip-${c}`;
 
-        for (let r = 0; r < 3; r++) {
+        for (let r = 0; r < ROWS; r++) {
           const sym = pickSymbol();
           state.grid[c][r] = sym;
           strip.appendChild(createCellElement(sym, `cell-${c}-${r}`));
@@ -1591,7 +1579,7 @@
       return new Promise(resolve => {
         const colEl = $(`col-${c}`);
         const strip = $(`strip-${c}`);
-        const cellH = colEl.clientHeight / 3;
+        const cellH = colEl.clientHeight / ROWS;
         const currentSyms = state.grid[c];
 
         const fullList = [
@@ -1604,7 +1592,7 @@
         strip.innerHTML = '';
         fullList.forEach(sym => strip.appendChild(createCellElement(sym)));
 
-        const startOffset = (fullList.length - 3) * cellH;
+        const startOffset = (fullList.length - ROWS) * cellH;
         strip.style.transform = `translateY(-${startOffset}px)`;
         strip.classList.add('blur-motion');
 
@@ -1627,7 +1615,7 @@
           strip.style.transition = 'none';
           strip.style.transform = 'translateY(0px)';
           strip.innerHTML = '';
-          for (let r = 0; r < 3; r++) {
+          for (let r = 0; r < ROWS; r++) {
             state.grid[c][r] = targetSyms[r];
             if (SPECIAL_IDS.has(targetSyms[r].id)) hasSpecial = true;
             strip.appendChild(createCellElement(targetSyms[r], `cell-${c}-${r}`));
@@ -1651,7 +1639,7 @@
 
       const bet = totalBet();
       if (state.bankroll < bet) {
-        $('winBanner').textContent = 'INSUFFICIENT BANKROLL — USE +$25,000 REFILL';
+        $('winBanner').textContent = 'INSUFFICIENT BANKROLL — USE +$25K REFILL';
         state.auto = false;
         $('btnAuto').classList.remove('active');
         $('btnAuto').textContent = 'AUTO: OFF';
@@ -1669,7 +1657,7 @@
       state.progMajor += bet * 0.025;
       updateUI();
 
-      const nextGrid = Array.from({ length: 5 }, () => Array.from({ length: 3 }, () => pickSymbol()));
+      const nextGrid = Array.from({ length: COLS }, () => Array.from({ length: ROWS }, () => pickSymbol()));
       const specialTracker = { hits: 0 };
 
       AudioEngine.startSpinLoop();
@@ -1677,8 +1665,8 @@
       let wheelSoFar = 0;
       let orbSoFar = 0;
       const spinPromises = [];
-      for (let c = 0; c < 5; c++) {
-        const isTease = (wheelSoFar >= 2 || orbSoFar >= 3) && c >= 2;
+      for (let c = 0; c < COLS; c++) {
+        const isTease = (wheelSoFar >= WHEEL_TRIGGER_COUNT - 1 || orbSoFar >= ORB_TRIGGER_COUNT - 1) && c >= 2;
         const duration = 850 + c * 240 + (isTease ? 650 : 0);
         const fillerCount = 16 + c * 4 + (isTease ? 12 : 0);
 
@@ -1692,8 +1680,8 @@
 
       // 1. Mystery Symbol Reveal
       const mystCells = [];
-      for (let c = 0; c < 5; c++)
-        for (let r = 0; r < 3; r++)
+      for (let c = 0; c < COLS; c++)
+        for (let r = 0; r < ROWS; r++)
           if (state.grid[c][r].id === 'MYST') mystCells.push([c, r]);
 
       if (mystCells.length > 0) {
@@ -1708,20 +1696,18 @@
         AudioEngine.playSpecialSymbolHit(2);
       }
 
-      // 2. Expanding Wilds (Reels 2 & 3)
+      // 2. Expanding Wild (Reel 3 Only for 5x5 Balance)
       const expandedOriginals = {};
       const wildSym = SYMBOLS.find(s => s.id === 'WILD');
-      for (const c of [1, 2]) {
-        if (state.grid[c].some(s => s.id === 'WILD')) {
-          expandedOriginals[c] = state.grid[c].map(s => ({ ...s }));
-          for (let r = 0; r < 3; r++) {
-            state.grid[c][r] = { ...wildSym };
-            renderCell($(`cell-${c}-${r}`), state.grid[c][r], 'wild-expanded');
-          }
+      if (state.grid[2].some(s => s.id === 'WILD')) {
+        expandedOriginals[2] = state.grid[2].map(s => ({ ...s }));
+        for (let r = 0; r < ROWS; r++) {
+          state.grid[2][r] = { ...wildSym };
+          renderCell($(`cell-2-${r}`), state.grid[2][r], 'wild-expanded');
         }
       }
 
-      // 3. Evaluate 243-Ways + Cascading Wins + Combo Lines
+      // 3. Evaluate 3,125-Ways + Cascading Wins + Combo Lines
       let cascadeMult = 1;
       let totalSpinWin = 0;
       let totalCombos = 0;
@@ -1758,7 +1744,7 @@
 
         for (const colKey of Object.keys(expandedOriginals)) {
           const c = Number(colKey);
-          for (let r = 0; r < 3; r++) {
+          for (let r = 0; r < ROWS; r++) {
             if (!winCoordSet.has(`${c},${r}`)) {
               state.grid[c][r] = expandedOriginals[c][r];
               renderCell($(`cell-${c}-${r}`), state.grid[c][r]);
@@ -1779,21 +1765,21 @@
         $('winBanner').textContent = 'TRY AGAIN // CHASE THE NEON VAULT';
       }
 
-      // 4. Charge Vault & Check Feature Triggers
+      // 4. Charge Vault & Check Feature Triggers (4+ Wheels, 6+ Orbs)
       let wheelCount = 0, orbCount = 0;
-      for (let c = 0; c < 5; c++) {
-        for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < COLS; c++) {
+        for (let r = 0; r < ROWS; r++) {
           if (state.grid[c][r].id === 'WHEEL') wheelCount++;
           if (state.grid[c][r].id === 'ORB') orbCount++;
         }
       }
 
-      state.vault = Math.min(100, state.vault + (orbCount * 1.2) + (wheelCount * 2.0) + 0.5);
+      state.vault = Math.min(100, state.vault + (orbCount * 0.8) + (wheelCount * 1.4) + 0.5);
       $('vaultFill').style.width = Math.min(100, state.vault) + '%';
       $('vaultPct').textContent = Math.min(100, Math.floor(state.vault)) + '%';
       saveState();
 
-      if (wheelCount >= 3) {
+      if (wheelCount >= WHEEL_TRIGGER_COUNT) {
         await sleep(450);
         openWheelModal();
       } else if (orbCount >= ORB_TRIGGER_COUNT) {
@@ -1823,9 +1809,9 @@
       for (const sym of paySyms) {
         let streak = 0;
         const colsMatched = [];
-        for (let c = 0; c < 5; c++) {
+        for (let c = 0; c < COLS; c++) {
           const rows = [];
-          for (let r = 0; r < 3; r++) {
+          for (let r = 0; r < ROWS; r++) {
             if (state.grid[c][r].id === sym.id || state.grid[c][r].id === 'WILD') rows.push(r);
           }
           if (rows.length > 0) {
@@ -1994,33 +1980,34 @@
       requestAnimationFrame(animate);
     });
 
-    // ==================== HOLD & SPIN (CASH LINK) ====================
+    // ==================== 5x5 HOLD & SPIN (CASH LINK) ====================
+    const HS_SLOTS = COLS * ROWS; // 25 slots
     let hsBoard = [];
     let hsRespins = 3;
 
     function openHoldModal(fromBoard = false) {
       cancelActiveRollup();
       hsRespins = 3;
-      hsBoard = Array(15).fill(0);
+      hsBoard = Array(HS_SLOTS).fill(0);
 
       if (fromBoard) {
-        for (let r = 0; r < 3; r++) {
-          for (let c = 0; c < 5; c++) {
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
             const sym = state.grid[c][r];
             if (sym && sym.id === 'ORB') {
-              hsBoard[r * 5 + c] = sym.orbVal || totalBet() * 2;
+              hsBoard[r * COLS + c] = sym.orbVal || totalBet() * 2;
             }
           }
         }
       } else {
         for (let i = 0; i < ORB_TRIGGER_COUNT; i++) {
           let idx;
-          do { idx = Math.floor(Math.random() * 15); } while (hsBoard[idx] > 0);
+          do { idx = Math.floor(Math.random() * HS_SLOTS); } while (hsBoard[idx] > 0);
           hsBoard[idx] = totalBet() * [1, 2, 3, 5][Math.floor(Math.random() * 4)];
         }
       }
 
-      $('holdStatus').textContent = '3 Respins Left — Fill all 15 orbs for the GRAND JACKPOT!';
+      $('holdStatus').textContent = '3 Respins Left — Fill all 25 orbs for the GRAND JACKPOT!';
       renderHoldGrid();
       $('holdModal').classList.add('open');
     }
@@ -2043,8 +2030,8 @@
       $('holdSpinBtn').disabled = true;
       await sleep(350);
       let landedCount = 0;
-      for (let i = 0; i < 15; i++) {
-        if (hsBoard[i] === 0 && Math.random() < 0.22) {
+      for (let i = 0; i < HS_SLOTS; i++) {
+        if (hsBoard[i] === 0 && Math.random() < 0.16) {
           hsBoard[i] = totalBet() * [1, 2, 3, 5, 10][Math.floor(Math.random() * 5)];
           landedCount++;
         }
@@ -2060,14 +2047,14 @@
       renderHoldGrid();
 
       const filledCount = hsBoard.filter(v => v > 0).length;
-      if (filledCount === 15 || hsRespins <= 0) {
+      if (filledCount === HS_SLOTS || hsRespins <= 0) {
         let sum = hsBoard.reduce((a, b) => a + b, 0);
-        if (filledCount === 15) {
+        if (filledCount === HS_SLOTS) {
           sum += getJackpots().grand;
           state.progGrand = 0;
         }
         AudioEngine.playWinFanfare('big');
-        $('holdStatus').textContent = filledCount === 15
+        $('holdStatus').textContent = filledCount === HS_SLOTS
           ? `FULL BOARD GRAND JACKPOT! TOTAL: ${fmt(sum)}`
           : `BONUS COMPLETE! TOTAL WON: ${fmt(sum)}`;
         animateWinRollup(sum, 'CASH LINK WON:');
@@ -2078,7 +2065,14 @@
       }
     });
 
-    // ==================== PICK-ME VAULT BONUS ====================
+    // ==================== PICK-ME VAULT BONUS (DISTINCT TIER COLORS) ====================
+    const TIER_STYLES = {
+      MINI:  { color: '#ff8c00', glow: 'rgba(255, 140, 0, 0.35)' },   // Bright Orange
+      MINOR: { color: '#b84dff', glow: 'rgba(184, 77, 255, 0.35)' },  // Bright Purple
+      MAJOR: { color: '#ff007f', glow: 'rgba(255, 0, 127, 0.35)' },   // Neon Magenta
+      GRAND: { color: '#ffd100', glow: 'rgba(255, 209, 0, 0.4)' }     // Neon Gold
+    };
+
     function openPickModal() {
       cancelActiveRollup();
       const pool = ['MINI','MINI','MINI','MINOR','MINOR','MINOR','MAJOR','MAJOR','MAJOR','GRAND','GRAND','GRAND']
@@ -2097,9 +2091,12 @@
         tile.addEventListener('click', () => {
           if (done || tile.classList.contains('revealed')) return;
           AudioEngine.playButtonClick('ui');
+          const style = TIER_STYLES[tier];
           tile.classList.add('revealed');
           tile.textContent = tier;
-          tile.style.borderColor = tier === 'GRAND' ? 'var(--gold)' : tier === 'MAJOR' ? 'var(--magenta)' : 'var(--cyan)';
+          tile.style.borderColor = style.color;
+          tile.style.color = style.color;
+          tile.style.boxShadow = `0 0 14px ${style.glow}, inset 0 0 10px ${style.glow}`;
           counts[tier]++;
           if (counts[tier] === 3) {
             done = true;
@@ -2148,8 +2145,13 @@
       if (state.auto && !state.spinning) spin();
     });
 
-    // Feature Tester Buttons
-    $('testReset').addEventListener('click', () => {
+    $('btnRefill').addEventListener('click', () => {
+      AudioEngine.playButtonClick('betUp');
+      state.bankroll += 25000;
+      updateUI();
+    });
+
+    $('btnReset').addEventListener('click', () => {
       cancelActiveRollup();
       AudioEngine.stopActiveWinAudio();
       AudioEngine.playButtonClick('betDown');
@@ -2157,10 +2159,6 @@
       $('winBanner').textContent = 'BANKROLL RESET TO $10,000';
       updateUI();
     });
-    $('testWheel').addEventListener('click', () => { AudioEngine.playButtonClick('ui'); openWheelModal(); });
-    $('testHold').addEventListener('click', () => { AudioEngine.playButtonClick('ui'); openHoldModal(false); });
-    $('testPick').addEventListener('click', () => { AudioEngine.playButtonClick('ui'); openPickModal(); });
-    $('testRefill').addEventListener('click', () => { AudioEngine.playButtonClick('betUp'); state.bankroll += 25000; updateUI(); });
 
     // Init
     buildGridDOM();
