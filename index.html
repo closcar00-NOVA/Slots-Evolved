@@ -862,7 +862,7 @@
         </div>
         <div class="pt-feat">
           <strong>CASH LINK (HOLD & SPIN)</strong>
-          Land 6+ Neon Orbs anywhere to lock them for 3 respins on the 5×5 board. Every new orb resets respins to 3; filling all 25 awards the Grand Jackpot.
+          Land 5+ Neon Orbs anywhere to lock them for 3 respins on the 5×5 board. Every new orb resets respins to 3; filling all 25 awards the Grand Jackpot.
         </div>
       </div>
 
@@ -1250,7 +1250,7 @@
     const ROWS = 5;
     const BASE_SCALAR = 0.025;
     const WHEEL_TRIGGER_COUNT = 4;
-    const ORB_TRIGGER_COUNT = 6;
+    const ORB_TRIGGER_COUNT = 5;
 
     const SYMBOLS = [
       { id: 'SEVEN',   label: 'NEON 7',  pay: 16,  weight: 5 },
@@ -1265,7 +1265,7 @@
       { id: 'WILD',    label: 'WILD',    pay: 0,   weight: 5 },
       { id: 'MYST',    label: 'MYSTERY', pay: 0,   weight: 6 },
       { id: 'WHEEL',   label: 'WHEEL',   pay: 0,   weight: 5 },
-      { id: 'ORB',     label: 'ORB',     pay: 0,   weight: 8 }
+      { id: 'ORB',     label: 'ORB',     pay: 0,   weight: 10 }
     ];
 
     const SPECIAL_IDS = new Set(['WILD', 'WHEEL', 'ORB', 'MYST']);
@@ -1765,7 +1765,7 @@
         $('winBanner').textContent = 'TRY AGAIN // CHASE THE NEON VAULT';
       }
 
-      // 4. Charge Vault & Check Feature Triggers (4+ Wheels, 6+ Orbs)
+      // 4. Charge Vault & Check Feature Triggers (4+ Wheels, 5+ Orbs)
       let wheelCount = 0, orbCount = 0;
       for (let c = 0; c < COLS; c++) {
         for (let r = 0; r < ROWS; r++) {
