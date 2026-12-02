@@ -228,7 +228,7 @@
       white-space: nowrap;
     }
 
-    /* 5x5 Traditional Spinning Reel Frame with Deep Dark Gutters */
+    /* 5x5 Traditional Spinning Reel Frame (Clickable / Touchable to Spin & Stop) */
     .reel-frame {
       background: #03050a;
       border: 3px solid rgba(0, 245, 255, 0.85);
@@ -236,6 +236,8 @@
       padding: 6px;
       position: relative;
       overflow: hidden;
+      cursor: pointer;
+      touch-action: manipulation;
       box-shadow:
         0 0 20px rgba(0, 245, 255, 0.26),
         inset 0 16px 22px -10px rgba(0, 0, 0, 0.95),
@@ -356,11 +358,11 @@
     /* Dual-Layer Depth: Dark Contact Shadow + Color-Matched Neon Bloom */
     .cell[data-sym="SEVEN"] .sym-svg   { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(255, 209, 0, 0.7)); }
     .cell[data-sym="DIAMOND"] .sym-svg { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(0, 240, 255, 0.7)); }
-    .cell[data-sym="BOLT"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(255, 215, 0, 0.65)); }
+    .cell[data-sym="BOLT"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 7px rgba(255, 30, 56, 0.75)); }
     .cell[data-sym="CHERRY"] .sym-svg  { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(255, 0, 127, 0.7)); }
     .cell[data-sym="BAR"] .sym-svg     { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(168, 85, 247, 0.7)); }
     .cell[data-sym="ACE"] .sym-svg     { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 5px rgba(255, 77, 141, 0.65)); }
-    .cell[data-sym="KING"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 5px rgba(255, 209, 0, 0.6)); }
+    .cell[data-sym="KING"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(255, 140, 0, 0.72)); }
     .cell[data-sym="QUEEN"] .sym-svg   { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 5px rgba(192, 132, 252, 0.65)); }
     .cell[data-sym="JACK"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 5px rgba(56, 189, 248, 0.65)); }
     .cell[data-sym="WILD"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(0, 240, 255, 0.85)); }
@@ -815,8 +817,8 @@
       <div class="cascade-badge" id="cascadeBadge">CASCADE 1X</div>
     </div>
 
-    <!-- 5x5 Traditional Spinning Reel Grid -->
-    <div class="reel-frame" id="reelFrame">
+    <!-- 5x5 Traditional Spinning Reel Grid (Click/Tap to Spin or Slam-Stop) -->
+    <div class="reel-frame" id="reelFrame" title="Click or tap reels to Spin / Stop">
       <svg class="payline-svg" id="paylineSvg"></svg>
       <div class="reel-grid" id="reelGrid"></div>
     </div>
@@ -943,8 +945,8 @@
         </svg>`,
       BOLT: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <polygon points="46,10 18,44 38,44 32,70 62,34 42,34" fill="rgba(255,215,0,0.1)" stroke="#ffd100" stroke-width="2.8" stroke-linejoin="round"/>
-          <polyline points="44,16 24,41 40,41 35,63" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+          <polygon points="46,10 18,44 38,44 32,70 62,34 42,34" fill="#e6192e" stroke="#ffd100" stroke-width="3" stroke-linejoin="round"/>
+          <polyline points="44,16 24,41 40,41 35,63" stroke="#fff0b3" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>
         </svg>`,
       CHERRY: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
@@ -968,8 +970,8 @@
         </svg>`,
       KING: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <text x="40" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="54" fill="rgba(255,209,0,0.09)" stroke="#ffd100" stroke-width="2.8">K</text>
-          <text x="40" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="54" fill="none" stroke="#fff6cc" stroke-width="0.7" opacity="0.8">K</text>
+          <text x="40" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="54" fill="rgba(255,140,0,0.14)" stroke="#ff8c00" stroke-width="2.8">K</text>
+          <text x="40" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="54" fill="none" stroke="#ffd8a8" stroke-width="0.7" opacity="0.85">K</text>
         </svg>`,
       QUEEN: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
@@ -1091,7 +1093,6 @@
         mod.type = 'sine';
         mod.frequency.setValueAtTime(freq * ratio, t0);
 
-        // Fast modulator decay leaves a pure, glassy bell ring
         modGain.gain.setValueAtTime(modIndex, t0);
         modGain.gain.exponentialRampToValueAtTime(1.0, t0 + Math.min(0.14, dur * 0.45));
 
@@ -1156,7 +1157,6 @@
         const c = ensureContext();
         const now = c.currentTime;
 
-        // Low-mid reel motor hum
         const src = c.createBufferSource();
         src.buffer = noiseBuffer;
         src.loop = true;
@@ -1178,7 +1178,6 @@
         spinWhirSource = src;
         spinWhirGain = gain;
 
-        // Crisp physical reel pawl click (8ms 3.5kHz transient + 1.2kHz wood/plastic tick)
         ratchetTimer = setInterval(() => {
           if (!enabled) return;
           playNoiseTransient({ filterType: 'highpass', freq: 3500, Q: 1.4, dur: 0.009, vol: 0.042 });
@@ -1207,7 +1206,6 @@
         spinWhirGain = null;
       }
 
-      // Double-transient solenoid reel stop: 95->42Hz cabinet sub-thud + 800Hz knock + 2.8kHz latch snap (+12ms)
       function playReelStop(reelIndex = 0) {
         if (!enabled) return;
         const subStart = 96 - reelIndex * 3;
@@ -1230,10 +1228,8 @@
         playEnvTone({ freq: 330, endFreq: 1110, type: 'sine', dur: durSec, vol: 0.055, attack: 0.05 });
       }
 
-      // FM-Synth Combo Ding + Tiered Fanfare with Escalating Cascade Pitch (1X -> 5X)
       function playWinFanfare(tier = 'small', cascadeStep = 1) {
         if (!enabled) return;
-        // Shift pitch up by 2 semitones per cascade step
         const pitchMult = Math.pow(2, ((Math.min(5, cascadeStep) - 1) * 2) / 12);
 
         if (tier === 'small') {
@@ -1365,7 +1361,6 @@
     const fmt = n => '$' + Math.floor(n).toLocaleString();
     const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-    // Rebalanced Jackpots: Mini 5x, Minor 10x, Major 15x+, Grand 25x+
     function getJackpots() {
       const bet = totalBet();
       return {
@@ -1651,7 +1646,6 @@
       }
     }
 
-    // Crisp mechanical overshoot curve for the final brake lock
     function easeOutBack(t) {
       const c1 = 1.45;
       const c3 = c1 + 1;
@@ -1660,12 +1654,11 @@
 
     function runSequentialReels(nextGrid, specialTracker) {
       return new Promise(resolveAll => {
-        const CRUISE_SPEED = 2050; // px/sec constant velocity
+        const CRUISE_SPEED = 2050;
         const BRAKE_DIST_CELLS = 4.2;
         const BRAKE_DUR = 310;
         const SLAM_BRAKE_DUR = 220;
 
-        // Determine anticipation tease flags per reel
         const teaseFlags = [];
         let wheelSoFar = 0, orbSoFar = 0;
         for (let c = 0; c < COLS; c++) {
@@ -1681,7 +1674,6 @@
           const cellH = colEl.clientHeight / ROWS;
           const loopH = cellH * ROWS;
 
-          // Build a seamless 10-tile looping strip for constant-velocity cruise
           const cruiseSyms = Array.from({ length: ROWS }, () => pickSymbol());
           strip.innerHTML = '';
           [...cruiseSyms, ...cruiseSyms].forEach(sym => strip.appendChild(createCellElement(sym)));
@@ -1694,7 +1686,7 @@
             cellH,
             loopH,
             offset: loopH,
-            phase: 'cruise', // 'cruise' -> 'brake' -> 'stopped'
+            phase: 'cruise',
             brakeStart: 0,
             brakeDur: BRAKE_DUR,
             brakeStartOffset: 0,
@@ -1703,7 +1695,7 @@
         }
 
         let nextToBrake = 0;
-        let brakeReadyAt = performance.now() + 480; // Initial cruise before Reel 1 brakes
+        let brakeReadyAt = performance.now() + 480;
         let stoppedCount = 0;
         let lastTime = performance.now();
 
@@ -1714,7 +1706,6 @@
           reel.brakeDur = isSlam ? SLAM_BRAKE_DUR : BRAKE_DUR;
           reel.brakeStartOffset = reel.cellH * BRAKE_DIST_CELLS;
 
-          // Swap strip to [targetSyms (5) + 5 filler] so it lands exactly on targetSyms at Y=0
           const fillers = Array.from({ length: ROWS }, () => pickSymbol());
           reel.strip.innerHTML = '';
           [...nextGrid[reel.c], ...fillers].forEach(sym => reel.strip.appendChild(createCellElement(sym)));
@@ -1748,7 +1739,6 @@
           const dt = Math.min(0.05, (now - lastTime) / 1000);
           lastTime = now;
 
-          // Handle Slam-Stop (all remaining cruising reels brake together)
           if (state.slamRequested) {
             state.slamRequested = false;
             state.canSlamStop = false;
@@ -1764,7 +1754,6 @@
             nextToBrake = COLS;
           }
 
-          // True Sequential Trigger: next reel only starts braking AFTER previous reel is stopped
           if (nextToBrake < COLS) {
             const prevDone = nextToBrake === 0 || reels[nextToBrake - 1].phase === 'stopped';
             if (prevDone) {
@@ -1778,12 +1767,11 @@
               if (now >= brakeReadyAt) {
                 startBrake(targetReel, now, false);
                 nextToBrake++;
-                brakeReadyAt = now; // Next reel waits for prevDone
+                brakeReadyAt = now;
               }
             }
           }
 
-          // Update all active reels
           for (const r of reels) {
             if (r.phase === 'cruise') {
               r.offset -= CRUISE_SPEED * dt;
@@ -1811,7 +1799,6 @@
 
     // ==================== CORE SPIN + CASCADES ====================
     async function spin() {
-      // If reels are currently cruising, clicking SPIN acts as SLAM-STOP
       if (state.spinning) {
         if (state.canSlamStop) {
           AudioEngine.playButtonClick('stop');
@@ -2302,6 +2289,7 @@
 
     // ==================== EVENT LISTENERS ====================
     $('spinBtn').addEventListener('click', spin);
+    $('reelFrame').addEventListener('click', spin);
 
     document.querySelectorAll('.tier-btn').forEach(btn => {
       btn.addEventListener('click', () => {
