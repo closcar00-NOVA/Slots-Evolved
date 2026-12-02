@@ -339,6 +339,41 @@
       box-shadow: 0 0 16px rgba(0, 240, 255, 0.55);
     }
 
+    /* Special Symbol Landing Highlight (Synced to Escalating Bell Sound) */
+    .cell.special-hit .cell-inner {
+      animation: specialPop 0.55s ease-out;
+      z-index: 3;
+    }
+    .cell.special-hit[data-sym="WILD"] .cell-inner  { border-color: var(--cyan);    box-shadow: 0 0 18px rgba(0, 240, 255, 0.75), inset 0 0 14px rgba(0, 240, 255, 0.35); }
+    .cell.special-hit[data-sym="WHEEL"] .cell-inner { border-color: var(--gold);    box-shadow: 0 0 18px rgba(255, 209, 0, 0.8), inset 0 0 14px rgba(255, 209, 0, 0.35); }
+    .cell.special-hit[data-sym="ORB"] .cell-inner   { border-color: var(--magenta); box-shadow: 0 0 18px rgba(255, 0, 127, 0.8), inset 0 0 14px rgba(255, 0, 127, 0.35); }
+    .cell.special-hit[data-sym="MYST"] .cell-inner  { border-color: var(--green);   box-shadow: 0 0 18px rgba(0, 255, 136, 0.75), inset 0 0 14px rgba(0, 255, 136, 0.35); }
+
+    @keyframes specialPop {
+      0%   { transform: scale(0.92); filter: brightness(1.6); }
+      45%  { transform: scale(1.07); filter: brightness(1.35); }
+      100% { transform: scale(1);    filter: brightness(1); }
+    }
+
+    /* Continuous Pulse on Bonus-Building Tiles During Anticipation Tease */
+    .cell.tease-highlight .cell-inner {
+      animation: teaseTilePulse 0.36s infinite alternate;
+      z-index: 4;
+    }
+    .cell.tease-highlight[data-sym="WHEEL"] .cell-inner {
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(255, 209, 0, 0.9), inset 0 0 16px rgba(255, 209, 0, 0.4);
+    }
+    .cell.tease-highlight[data-sym="ORB"] .cell-inner {
+      border-color: var(--magenta);
+      box-shadow: 0 0 22px rgba(255, 0, 127, 0.9), inset 0 0 16px rgba(255, 0, 127, 0.4);
+    }
+
+    @keyframes teaseTilePulse {
+      from { transform: scale(1);    filter: brightness(1.1); }
+      to   { transform: scale(1.06); filter: brightness(1.45); }
+    }
+
     /* Scaled Neon Wireframe SVG Container */
     .sym-svg-wrap {
       width: 48px;
@@ -727,7 +762,7 @@
       font-weight: 900;
     }
 
-    /* 5x5 Hold & Spin Grid */
+    /* 5x5 Animated Hold & Spin Grid */
     .hs-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -737,8 +772,8 @@
 
     .hs-cell {
       aspect-ratio: 1;
-      background: #080c16;
-      border: 1px solid var(--border);
+      background: #060912;
+      border: 2px solid rgba(255, 255, 255, 0.1);
       border-radius: 8px;
       display: flex;
       flex-direction: column;
@@ -747,13 +782,54 @@
       font-weight: 800;
       font-size: 0.7rem;
       gap: 1px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.7);
     }
 
     .hs-cell.filled {
       border-color: var(--magenta);
-      background: radial-gradient(circle, rgba(255,0,127,0.32), rgba(14,20,36,0.95));
+      background: radial-gradient(circle, rgba(255,0,127,0.34), rgba(14,20,36,0.95));
       color: var(--gold);
-      box-shadow: 0 0 10px rgba(255, 0, 127, 0.45);
+      box-shadow: 0 0 12px rgba(255, 0, 127, 0.5);
+    }
+
+    .hs-cell.newly-locked {
+      animation: hsLockPop 0.42s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+
+    @keyframes hsLockPop {
+      0%   { transform: scale(0.75); filter: brightness(1.8); }
+      60%  { transform: scale(1.08); filter: brightness(1.3); }
+      100% { transform: scale(1);    filter: brightness(1); }
+    }
+
+    /* Vertical Mini-Reel Strip inside Spinning Empty Cash Link Cells */
+    .hs-spin-strip {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: hsMiniReel 0.16s linear infinite;
+      filter: blur(1px);
+      opacity: 0.75;
+    }
+
+    .hs-spin-item {
+      height: 100%;
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    @keyframes hsMiniReel {
+      from { transform: translateY(-200%); }
+      to   { transform: translateY(0%); }
     }
 
     .hs-orb-icon { width: 28px; height: 28px; }
@@ -1076,7 +1152,6 @@
         if (trackAsWin) activeWinNodes.push(osc);
       }
 
-      // Glassy FM-Synth Bell (IGT / Aristocrat style shimmering combo ding)
       function playFMBell({ freq, dur = 0.45, vol = 0.14, ratio = 2.76, modIndex = 280, delay = 0, trackAsWin = true }) {
         if (!enabled) return;
         const c = ensureContext();
@@ -1589,7 +1664,7 @@
       });
     }
 
-    // ==================== 2-PHASE SEQUENTIAL REEL PHYSICS (CRUISE -> BRAKE + SLAM-STOP) ====================
+    // ==================== 2-PHASE SEQUENTIAL REEL PHYSICS + BONUS TILE HIGHLIGHTS ====================
     function pickSymbol() {
       const totalW = SYMBOLS.reduce((a, s) => a + s.weight, 0);
       let r = Math.random() * totalW;
@@ -1646,6 +1721,22 @@
       }
     }
 
+    function highlightTeaseTiles(upToCol, wheelTease, orbTease) {
+      for (let c = 0; c < upToCol; c++) {
+        for (let r = 0; r < ROWS; r++) {
+          const symId = state.grid[c][r]?.id;
+          if ((wheelTease && symId === 'WHEEL') || (orbTease && symId === 'ORB')) {
+            const el = $(`cell-${c}-${r}`);
+            if (el) el.classList.add('tease-highlight');
+          }
+        }
+      }
+    }
+
+    function clearTeaseHighlights() {
+      document.querySelectorAll('.cell.tease-highlight').forEach(el => el.classList.remove('tease-highlight'));
+    }
+
     function easeOutBack(t) {
       const c1 = 1.45;
       const c3 = c1 + 1;
@@ -1659,10 +1750,13 @@
         const BRAKE_DUR = 310;
         const SLAM_BRAKE_DUR = 220;
 
-        const teaseFlags = [];
+        // Track exact tease type (WHEEL or ORB) per reel so we can highlight those exact tiles
+        const teaseInfo = [];
         let wheelSoFar = 0, orbSoFar = 0;
         for (let c = 0; c < COLS; c++) {
-          teaseFlags[c] = (wheelSoFar >= WHEEL_TRIGGER_COUNT - 1 || orbSoFar >= ORB_TRIGGER_COUNT - 1) && c >= 2;
+          const wheelTease = wheelSoFar >= WHEEL_TRIGGER_COUNT - 1 && c >= 2;
+          const orbTease = orbSoFar >= ORB_TRIGGER_COUNT - 1 && c >= 2;
+          teaseInfo[c] = { active: wheelTease || orbTease, wheelTease, orbTease };
           wheelSoFar += nextGrid[c].filter(s => s.id === 'WHEEL').length;
           orbSoFar += nextGrid[c].filter(s => s.id === 'ORB').length;
         }
@@ -1721,9 +1815,12 @@
           let hasSpecial = false;
           reel.strip.innerHTML = '';
           for (let r = 0; r < ROWS; r++) {
-            state.grid[reel.c][r] = nextGrid[reel.c][r];
-            if (SPECIAL_IDS.has(nextGrid[reel.c][r].id)) hasSpecial = true;
-            reel.strip.appendChild(createCellElement(nextGrid[reel.c][r], `cell-${reel.c}-${r}`));
+            const sym = nextGrid[reel.c][r];
+            state.grid[reel.c][r] = sym;
+            const isSpecial = SPECIAL_IDS.has(sym.id);
+            if (isSpecial) hasSpecial = true;
+            // Highlight special tiles on landing to match the escalating bell chime
+            reel.strip.appendChild(createCellElement(sym, `cell-${reel.c}-${r}`, isSpecial ? 'special-hit' : ''));
           }
 
           AudioEngine.playReelStop(reel.c);
@@ -1742,6 +1839,7 @@
           if (state.slamRequested) {
             state.slamRequested = false;
             state.canSlamStop = false;
+            clearTeaseHighlights();
             $('spinBtn').disabled = true;
             $('spinBtn').classList.remove('stop-mode');
             $('spinBtn').textContent = 'SPIN';
@@ -1758,9 +1856,12 @@
             const prevDone = nextToBrake === 0 || reels[nextToBrake - 1].phase === 'stopped';
             if (prevDone) {
               const targetReel = reels[nextToBrake];
-              if (teaseFlags[nextToBrake] && !targetReel.teaseActive) {
+              const tInfo = teaseInfo[nextToBrake];
+              if (tInfo.active && !targetReel.teaseActive) {
                 targetReel.teaseActive = true;
                 targetReel.colEl.classList.add('anticipate');
+                // Highlight all already-landed bonus tiles that triggered this tease
+                highlightTeaseTiles(nextToBrake, tInfo.wheelTease, tInfo.orbTease);
                 AudioEngine.playBonusTease(950);
                 brakeReadyAt = now + 900;
               }
@@ -1789,6 +1890,7 @@
           if (stoppedCount < COLS) {
             requestAnimationFrame(tick);
           } else {
+            clearTeaseHighlights();
             resolveAll();
           }
         }
@@ -2150,7 +2252,7 @@
       requestAnimationFrame(animate);
     });
 
-    // ==================== 5x5 HOLD & SPIN (CASH LINK) ====================
+    // ==================== 5x5 ANIMATED HOLD & SPIN (CASH LINK) ====================
     const HS_SLOTS = COLS * ROWS; // 25 slots
     let hsBoard = [];
     let hsRespins = 3;
@@ -2185,8 +2287,9 @@
     function renderHoldGrid() {
       const grid = $('hsGrid');
       grid.innerHTML = '';
-      hsBoard.forEach(val => {
+      hsBoard.forEach((val, idx) => {
         const d = document.createElement('div');
+        d.id = `hs-cell-${idx}`;
         d.className = 'hs-cell' + (val > 0 ? ' filled' : '');
         d.innerHTML = val > 0 ? `<div class="hs-orb-icon">${SVG_ICONS.ORB}</div><div>${fmt(val)}</div>` : '·';
         grid.appendChild(d);
@@ -2198,23 +2301,72 @@
     $('holdSpinBtn').addEventListener('click', async () => {
       AudioEngine.playButtonClick('spin');
       $('holdSpinBtn').disabled = true;
-      await sleep(350);
-      let landedCount = 0;
+      $('holdStatus').textContent = 'SPINNING OPEN SLOTS...';
+
+      // Start spinning animation on every empty slot
+      const emptyIndices = [];
       for (let i = 0; i < HS_SLOTS; i++) {
-        if (hsBoard[i] === 0 && Math.random() < 0.16) {
-          hsBoard[i] = totalBet() * [1, 2, 3, 5, 10][Math.floor(Math.random() * 5)];
-          landedCount++;
+        if (hsBoard[i] === 0) {
+          emptyIndices.push(i);
+          const cell = $(`hs-cell-${i}`);
+          cell.innerHTML = `
+            <div class="hs-spin-strip">
+              <div class="hs-spin-item">·</div>
+              <div class="hs-spin-item"><div class="hs-orb-icon">${SVG_ICONS.ORB}</div></div>
+              <div class="hs-spin-item">·</div>
+            </div>`;
         }
       }
 
+      // Pre-roll outcomes for this respin
+      const newOrbs = {};
+      emptyIndices.forEach(i => {
+        if (Math.random() < 0.16) {
+          newOrbs[i] = totalBet() * [1, 2, 3, 5, 10][Math.floor(Math.random() * 5)];
+        }
+      });
+
+      AudioEngine.startSpinLoop();
+      await sleep(340);
+
+      // Stop spinning slots column-by-column (left to right) like the main reels
+      let landedCount = 0;
+      for (let c = 0; c < COLS; c++) {
+        let colHadEmpty = false;
+        let colLanded = false;
+
+        for (let r = 0; r < ROWS; r++) {
+          const idx = r * COLS + c;
+          if (hsBoard[idx] === 0) {
+            colHadEmpty = true;
+            const cell = $(`hs-cell-${idx}`);
+            if (newOrbs[idx]) {
+              hsBoard[idx] = newOrbs[idx];
+              cell.className = 'hs-cell filled newly-locked';
+              cell.innerHTML = `<div class="hs-orb-icon">${SVG_ICONS.ORB}</div><div>${fmt(hsBoard[idx])}</div>`;
+              landedCount++;
+              colLanded = true;
+            } else {
+              cell.className = 'hs-cell';
+              cell.innerHTML = '·';
+            }
+          }
+        }
+
+        if (colHadEmpty) {
+          AudioEngine.playReelStop(c);
+          if (colLanded) AudioEngine.playSpecialSymbolHit(Math.min(5, landedCount));
+          await sleep(170);
+        }
+      }
+
+      AudioEngine.stopSpinLoop();
+
       if (landedCount > 0) {
         hsRespins = 3;
-        AudioEngine.playSpecialSymbolHit(Math.min(5, landedCount + 1));
       } else {
         hsRespins--;
-        AudioEngine.playReelStop(2);
       }
-      renderHoldGrid();
 
       const filledCount = hsBoard.filter(v => v > 0).length;
       if (filledCount === HS_SLOTS || hsRespins <= 0) {
@@ -2232,6 +2384,8 @@
         setTimeout(() => $('holdModal').classList.remove('open'), 1800);
       } else {
         $('holdStatus').textContent = landedCount > 0 ? 'NEW ORB LOCKED! RESPINS RESET TO 3!' : `${hsRespins} Respins Remaining`;
+        $('holdSpinBtn').textContent = `RESPIN (${hsRespins} LEFT)`;
+        $('holdSpinBtn').disabled = false;
       }
     });
 
