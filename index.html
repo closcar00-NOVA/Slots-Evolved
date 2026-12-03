@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEON PULSE // 5x5 Slimline Slots</title>
+  <title>NEON PULSE // 6-Reel Multiplier Slots</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -228,7 +228,7 @@
       white-space: nowrap;
     }
 
-    /* 5x5 Traditional Spinning Reel Frame (Clickable / Touchable to Spin & Stop) */
+    /* 6-Column Spinning Reel Frame (5x5 Main + 6th Multiplier Reel) */
     .reel-frame {
       background: #03050a;
       border: 3px solid rgba(0, 245, 255, 0.85);
@@ -256,7 +256,7 @@
 
     .reel-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 5px;
     }
 
@@ -269,6 +269,51 @@
       border: 1px solid rgba(255, 255, 255, 0.04);
       position: relative;
       transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    /* Dedicated 6th Multiplier Reel Styling */
+    .reel-col.mod-col {
+      border-color: rgba(255, 209, 0, 0.42);
+      background: linear-gradient(180deg, #0d0818 0%, #170d26 50%, #0d0818 100%);
+      box-shadow: inset 0 0 16px rgba(255, 209, 0, 0.1);
+    }
+
+    /* Glowing Center Pay-Window Frame on Reel 6 (Row 3 / Index 2) */
+    .mod-window-frame {
+      position: absolute;
+      top: calc(var(--cell-h) * 2);
+      left: 0;
+      right: 0;
+      height: var(--cell-h);
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 0 14px rgba(255, 209, 0, 0.45), inset 0 0 12px rgba(255, 209, 0, 0.16);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .mod-window-badge {
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(7, 10, 18, 0.9);
+      border: 1px solid rgba(255, 209, 0, 0.6);
+      color: var(--gold);
+      font-size: 0.48rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 6;
+      white-space: nowrap;
+    }
+
+    /* Dim non-active rows on Reel 6 slightly so the Center Pay-Window pops */
+    .reel-col.mod-col .cell.mod-inactive .cell-inner {
+      opacity: 0.42;
+      filter: saturate(0.65);
     }
 
     .reel-col.anticipate {
@@ -321,7 +366,36 @@
       justify-content: center;
       position: relative;
       overflow: hidden;
-      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s, opacity 0.2s;
+    }
+
+    .reel-col.mod-col .cell-inner {
+      background: linear-gradient(155deg, #24193b 0%, #130e24 58%, #090612 100%);
+    }
+
+    /* Animated Metallic Sheen Sweep on Premium, Special & Active Modifier Tiles */
+    .cell.has-sheen .cell-inner::after {
+      content: '';
+      position: absolute;
+      inset: -40% -80%;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 42%,
+        rgba(255, 255, 255, 0.24) 50%,
+        transparent 58%
+      );
+      transform: translateX(-100%);
+      animation: metallicSheen 3.6s ease-in-out infinite;
+    }
+
+    .cell.has-sheen:nth-child(2n) .cell-inner::after { animation-delay: 0.7s; }
+    .cell.has-sheen:nth-child(3n) .cell-inner::after { animation-delay: 1.5s; }
+    .cell.has-sheen:nth-child(4n) .cell-inner::after { animation-delay: 2.2s; }
+
+    @keyframes metallicSheen {
+      0%, 60% { transform: translateX(-100%); }
+      100%    { transform: translateX(100%); }
     }
 
     .cell.win .cell-inner {
@@ -339,15 +413,16 @@
       box-shadow: 0 0 16px rgba(0, 240, 255, 0.55);
     }
 
-    /* Special Symbol Landing Highlight (Synced to Escalating Bell Sound) */
+    /* Special Symbol Landing Highlight */
     .cell.special-hit .cell-inner {
       animation: specialPop 0.55s ease-out;
       z-index: 3;
     }
-    .cell.special-hit[data-sym="WILD"] .cell-inner  { border-color: var(--cyan);    box-shadow: 0 0 18px rgba(0, 240, 255, 0.75), inset 0 0 14px rgba(0, 240, 255, 0.35); }
-    .cell.special-hit[data-sym="WHEEL"] .cell-inner { border-color: var(--gold);    box-shadow: 0 0 18px rgba(255, 209, 0, 0.8), inset 0 0 14px rgba(255, 209, 0, 0.35); }
-    .cell.special-hit[data-sym="ORB"] .cell-inner   { border-color: var(--magenta); box-shadow: 0 0 18px rgba(255, 0, 127, 0.8), inset 0 0 14px rgba(255, 0, 127, 0.35); }
-    .cell.special-hit[data-sym="MYST"] .cell-inner  { border-color: var(--green);   box-shadow: 0 0 18px rgba(0, 255, 136, 0.75), inset 0 0 14px rgba(0, 255, 136, 0.35); }
+    .cell.special-hit[data-sym="WILD"] .cell-inner    { border-color: var(--cyan);    box-shadow: 0 0 18px rgba(0, 240, 255, 0.75), inset 0 0 14px rgba(0, 240, 255, 0.35); }
+    .cell.special-hit[data-sym="WHEEL"] .cell-inner   { border-color: var(--gold);    box-shadow: 0 0 18px rgba(255, 209, 0, 0.8), inset 0 0 14px rgba(255, 209, 0, 0.35); }
+    .cell.special-hit[data-sym="ORB"] .cell-inner     { border-color: var(--magenta); box-shadow: 0 0 18px rgba(255, 0, 127, 0.8), inset 0 0 14px rgba(255, 0, 127, 0.35); }
+    .cell.special-hit[data-sym="MYST"] .cell-inner    { border-color: var(--green);   box-shadow: 0 0 18px rgba(0, 255, 136, 0.75), inset 0 0 14px rgba(0, 255, 136, 0.35); }
+    .cell.special-hit[data-sym^="M_"] .cell-inner     { border-color: var(--gold);    box-shadow: 0 0 20px rgba(255, 209, 0, 0.85), inset 0 0 14px rgba(255, 209, 0, 0.35); }
 
     @keyframes specialPop {
       0%   { transform: scale(0.92); filter: brightness(1.6); }
@@ -374,13 +449,15 @@
       to   { transform: scale(1.06); filter: brightness(1.45); }
     }
 
-    /* Scaled Neon Wireframe SVG Container */
+    /* 50px Stamped Metallic & Faceted Gem SVG Container */
     .sym-svg-wrap {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+      z-index: 1;
       transition: transform 0.2s, filter 0.2s;
     }
 
@@ -390,39 +467,54 @@
       overflow: visible;
     }
 
-    /* Dual-Layer Depth: Dark Contact Shadow + Color-Matched Neon Bloom */
-    .cell[data-sym="SEVEN"] .sym-svg   { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(255, 209, 0, 0.7)); }
-    .cell[data-sym="DIAMOND"] .sym-svg { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(0, 240, 255, 0.7)); }
-    .cell[data-sym="BOLT"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 7px rgba(255, 30, 56, 0.75)); }
-    .cell[data-sym="CHERRY"] .sym-svg  { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(255, 0, 127, 0.7)); }
-    .cell[data-sym="BAR"] .sym-svg     { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(168, 85, 247, 0.7)); }
-    .cell[data-sym="ACE"] .sym-svg     { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 5px rgba(255, 77, 141, 0.65)); }
-    .cell[data-sym="KING"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 6px rgba(255, 140, 0, 0.72)); }
-    .cell[data-sym="QUEEN"] .sym-svg   { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 5px rgba(192, 132, 252, 0.65)); }
-    .cell[data-sym="JACK"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 5px rgba(56, 189, 248, 0.65)); }
-    .cell[data-sym="WILD"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(0, 240, 255, 0.85)); }
-    .cell[data-sym="MYST"] .sym-svg    { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 7px rgba(0, 255, 136, 0.75)); }
-    .cell[data-sym="WHEEL"] .sym-svg   { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 7px rgba(255, 209, 0, 0.8)); }
-    .cell[data-sym="ORB"] .sym-svg     { filter: drop-shadow(0 4px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(255, 0, 127, 0.85)); }
+    /* Strong Color-Matched Neon Bloom + Grounding Shadow */
+    .cell[data-sym="SEVEN"] .sym-svg   { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 14px rgba(255, 209, 0, 0.95)); }
+    .cell[data-sym="DIAMOND"] .sym-svg { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 14px rgba(0, 240, 255, 0.95)); }
+    .cell[data-sym="BOLT"] .sym-svg    { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 13px rgba(255, 38, 68, 0.95)); }
+    .cell[data-sym="CHERRY"] .sym-svg  { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 12px rgba(255, 0, 127, 0.9)); }
+    .cell[data-sym="BAR"] .sym-svg     { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 12px rgba(168, 85, 247, 0.9)); }
+    .cell[data-sym="ACE"] .sym-svg     { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 11px rgba(255, 77, 141, 0.9)); }
+    .cell[data-sym="KING"] .sym-svg    { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 11px rgba(255, 140, 0, 0.9)); }
+    .cell[data-sym="QUEEN"] .sym-svg   { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 11px rgba(192, 132, 252, 0.9)); }
+    .cell[data-sym="JACK"] .sym-svg    { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 11px rgba(56, 189, 248, 0.9)); }
+    .cell[data-sym="WILD"] .sym-svg    { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 15px rgba(0, 240, 255, 1)); }
+    .cell[data-sym="MYST"] .sym-svg    { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 15px rgba(0, 255, 136, 1)); }
+    .cell[data-sym="WHEEL"] .sym-svg   { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 15px rgba(255, 209, 0, 1)); }
+    .cell[data-sym="ORB"] .sym-svg     { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 15px rgba(255, 0, 127, 1)); }
+    /* 6th Reel Modifier Glows */
+    .cell[data-sym="M_2X"] .sym-svg    { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 13px rgba(0, 240, 255, 0.95)); }
+    .cell[data-sym="M_3X"] .sym-svg    { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 13px rgba(184, 77, 255, 0.95)); }
+    .cell[data-sym="M_5X"] .sym-svg    { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 14px rgba(255, 0, 127, 0.95)); }
+    .cell[data-sym="M_10X"] .sym-svg   { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 16px rgba(255, 209, 0, 1)); }
+    .cell[data-sym="M_WILD"] .sym-svg  { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 15px rgba(0, 240, 255, 1)); }
+    .cell[data-sym="M_VAULT"] .sym-svg { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 14px rgba(0, 255, 136, 0.95)); }
 
     .cell.win .sym-svg-wrap {
       transform: scale(1.06);
     }
 
     .sym-tag {
-      font-size: 0.54rem;
+      font-size: 0.52rem;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       color: var(--muted);
       margin-top: 1px;
       line-height: 1;
+      position: relative;
+      z-index: 1;
     }
 
-    .cell[data-sym="WILD"] .sym-tag  { color: var(--cyan); }
-    .cell[data-sym="WHEEL"] .sym-tag { color: var(--gold); }
-    .cell[data-sym="ORB"] .sym-tag   { color: var(--magenta); font-size: 0.62rem; }
-    .cell[data-sym="MYST"] .sym-tag  { color: var(--green); }
+    .cell[data-sym="WILD"] .sym-tag,
+    .cell[data-sym="M_WILD"] .sym-tag,
+    .cell[data-sym="M_2X"] .sym-tag    { color: var(--cyan); }
+    .cell[data-sym="WHEEL"] .sym-tag,
+    .cell[data-sym="M_10X"] .sym-tag   { color: var(--gold); }
+    .cell[data-sym="ORB"] .sym-tag     { color: var(--magenta); font-size: 0.6rem; }
+    .cell[data-sym="M_5X"] .sym-tag    { color: var(--magenta); }
+    .cell[data-sym="M_3X"] .sym-tag    { color: var(--purple); }
+    .cell[data-sym="MYST"] .sym-tag,
+    .cell[data-sym="M_VAULT"] .sym-tag { color: var(--green); }
 
     /* Win Announcement Strip */
     .win-banner {
@@ -686,6 +778,7 @@
       color: var(--muted);
     }
 
+    .pt-feat.gold-border { border-color: rgba(255, 209, 0, 0.45); grid-column: 1 / -1; }
     .pt-feat strong { color: #fff; display: block; margin-bottom: 3px; font-size: 0.78rem; }
 
     .pt-rules {
@@ -804,7 +897,6 @@
       100% { transform: scale(1);    filter: brightness(1); }
     }
 
-    /* Vertical Mini-Reel Strip inside Spinning Empty Cash Link Cells */
     .hs-spin-strip {
       position: absolute;
       inset: 0;
@@ -836,16 +928,92 @@
 
     @media (max-width: 720px) {
       :root { --cell-h: 64px; }
+      .reel-grid { gap: 3px; }
+      .cell { padding: 2px; }
       .jackpots { grid-template-columns: repeat(2, 1fr); }
       .controls { grid-template-columns: 1fr 1fr; }
       .sym-svg-wrap { width: 38px; height: 38px; }
-      .sym-tag { font-size: 0.48rem; }
+      .sym-tag { font-size: 0.44rem; }
       .pt-grid { grid-template-columns: repeat(2, 1fr); }
       .pt-features { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+
+  <!-- ==================== SHARED SVG <defs> GRADIENT LIBRARY ==================== -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff9d6"/>
+        <stop offset="28%" stop-color="#ffd93d"/>
+        <stop offset="68%" stop-color="#e59400"/>
+        <stop offset="100%" stop-color="#7a4400"/>
+      </linearGradient>
+
+      <linearGradient id="g-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e0ffff"/>
+        <stop offset="30%" stop-color="#00f0ff"/>
+        <stop offset="70%" stop-color="#0088cc"/>
+        <stop offset="100%" stop-color="#003566"/>
+      </linearGradient>
+
+      <linearGradient id="g-magenta" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffd6eb"/>
+        <stop offset="30%" stop-color="#ff1a8c"/>
+        <stop offset="72%" stop-color="#b30059"/>
+        <stop offset="100%" stop-color="#4d0026"/>
+      </linearGradient>
+
+      <linearGradient id="g-red" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ff99a8"/>
+        <stop offset="30%" stop-color="#ff1e38"/>
+        <stop offset="70%" stop-color="#b3001b"/>
+        <stop offset="100%" stop-color="#4a000b"/>
+      </linearGradient>
+
+      <linearGradient id="g-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f3d9ff"/>
+        <stop offset="32%" stop-color="#b84dff"/>
+        <stop offset="72%" stop-color="#6b1fb3"/>
+        <stop offset="100%" stop-color="#2c0852"/>
+      </linearGradient>
+
+      <linearGradient id="g-orange" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffe5cc"/>
+        <stop offset="30%" stop-color="#ff991a"/>
+        <stop offset="72%" stop-color="#cc5200"/>
+        <stop offset="100%" stop-color="#5c2100"/>
+      </linearGradient>
+
+      <linearGradient id="g-sky" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e0f7ff"/>
+        <stop offset="32%" stop-color="#38bdf8"/>
+        <stop offset="72%" stop-color="#0284c7"/>
+        <stop offset="100%" stop-color="#0c3c66"/>
+      </linearGradient>
+
+      <linearGradient id="g-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d1ffe8"/>
+        <stop offset="30%" stop-color="#00ff88"/>
+        <stop offset="72%" stop-color="#009952"/>
+        <stop offset="100%" stop-color="#003d20"/>
+      </linearGradient>
+
+      <linearGradient id="g-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="35%" stop-color="#cbd5e1"/>
+        <stop offset="68%" stop-color="#64748b"/>
+        <stop offset="100%" stop-color="#1e293b"/>
+      </linearGradient>
+
+      <linearGradient id="g-obsidian" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2a3654"/>
+        <stop offset="45%" stop-color="#111829"/>
+        <stop offset="100%" stop-color="#05070e"/>
+      </linearGradient>
+    </defs>
+  </svg>
 
   <div class="cabinet" id="cabinet">
     <!-- Top Bar -->
@@ -883,7 +1051,7 @@
       </div>
     </div>
 
-    <!-- Vault Meter & Cascade Multiplier -->
+    <!-- Vault Meter & Cascade / Reel 6 Multiplier Bar -->
     <div class="status-strip">
       <div class="vault-wrap">
         <div class="vault-title">NEON VAULT</div>
@@ -893,14 +1061,14 @@
       <div class="cascade-badge" id="cascadeBadge">CASCADE 1X</div>
     </div>
 
-    <!-- 5x5 Traditional Spinning Reel Grid (Click/Tap to Spin or Slam-Stop) -->
+    <!-- 6-Column Reel Grid: 5x5 Main + 6th Multiplier Reel -->
     <div class="reel-frame" id="reelFrame" title="Click or tap reels to Spin / Stop">
       <svg class="payline-svg" id="paylineSvg"></svg>
       <div class="reel-grid" id="reelGrid"></div>
     </div>
 
     <!-- Win Announcement -->
-    <div class="win-banner" id="winBanner">READY TO SPIN // 3,125 WAYS + CASCADES</div>
+    <div class="win-banner" id="winBanner">READY TO SPIN // 3,125 WAYS + 6TH MULTIPLIER REEL</div>
 
     <!-- Controls Deck -->
     <div class="controls">
@@ -944,6 +1112,10 @@
 
       <div class="pt-section-title">Special Symbols & Bonus Features</div>
       <div class="pt-features">
+        <div class="pt-feat gold-border">
+          <strong style="color:var(--gold);">6TH MULTIPLIER REEL (CENTER PAY-WINDOW)</strong>
+          Locks in last on every spin. Whatever lands in the glowing gold Center Pay-Window activates for the spin: <strong>2X / 3X / 5X / 10X</strong> multiplies all winning combos (and stacks with Cascades), <strong>+WILD</strong> drops 2 extra Wilds onto Reels 2–4, and <strong>2X VAULT</strong> doubles your Neon Vault charge.
+        </div>
         <div class="pt-feat">
           <strong>EXPANDING WILD</strong>
           Substitutes for all paying symbols. Landing on Reel 3 expands to fill the entire 5-tile column for that cascade.
@@ -954,19 +1126,19 @@
         </div>
         <div class="pt-feat">
           <strong>3-TIER NEON WHEEL</strong>
-          Land 4+ Wheel symbols anywhere to spin the concentric 3-ring wheel. Hit LEVEL UP to advance toward the Grand Jackpot.
+          Land 4+ Wheel symbols anywhere on Reels 1–5 to spin the concentric 3-ring wheel. Hit LEVEL UP to advance toward the Grand Jackpot.
         </div>
         <div class="pt-feat">
           <strong>CASH LINK (HOLD & SPIN)</strong>
-          Land 5+ Neon Orbs anywhere to lock them for 3 respins on the 5×5 board. Every new orb resets respins to 3; filling all 25 awards the Grand Jackpot.
+          Land 5+ Neon Orbs anywhere on Reels 1–5 to lock them for 3 respins on the 5×5 board. Filling all 25 awards the Grand Jackpot.
         </div>
       </div>
 
       <div class="pt-section-title">3,125-Ways, Cascades & Scaled Jackpots</div>
       <div class="pt-rules">
-        • <strong>3,125 Ways to Win:</strong> Matching symbols on 3+ consecutive reels from left to right pay regardless of row position. Multiple matches on a reel multiply your combo count.<br>
-        • <strong>Cascading Multipliers:</strong> Winning symbols clear and new ones drop in. Each consecutive cascade steps up the win multiplier (<strong>1X → 2X → 3X → 4X → 5X</strong>).<br>
-        • <strong>Neon Vault & Scaled Jackpots:</strong> Orbs and Wheel symbols slowly charge the Neon Vault. At 100%, pick tiles to match 3 Jackpots. All 4 Jackpots scale live with your Total Bet (Mini 5x, Minor 10x, Major 15x+, Grand 25x+).
+        • <strong>3,125 Ways to Win:</strong> Matching symbols on 3+ consecutive reels from left to right (Reels 1–5) pay regardless of row position. Multiple matches on a reel multiply your combo count.<br>
+        • <strong>Cascading Multipliers:</strong> Winning symbols clear and new ones drop in. Each consecutive cascade steps up the win multiplier (<strong>1X → 2X → 3X → 4X → 5X</strong>) and stacks with Reel 6.<br>
+        • <strong>Neon Vault & Scaled Jackpots:</strong> Orbs and Wheel symbols charge the Neon Vault. At 100%, pick tiles to match 3 Jackpots. All 4 Jackpots scale live with Total Bet (Mini 5x, Minor 10x, Major 15x+, Grand 25x+).
       </div>
     </div>
   </div>
@@ -1004,94 +1176,146 @@
   </div>
 
   <script>
-    // ==================== OPTION 1: SLIMLINE NEON WIREFRAME SVGs + DEPTH ====================
+    // ==================== STAMPED METALLIC FOIL & FACETED GEM SVGs ====================
     const SVG_ICONS = {
       SEVEN: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <path d="M18 16 H62 L36 66 H24 L47 26 H18 Z" fill="rgba(255,209,0,0.08)" stroke="#ffd100" stroke-width="3.2" stroke-linejoin="round"/>
-          <path d="M22 20 H56 L33 63" stroke="#fff7cc" stroke-width="1" stroke-linecap="round" opacity="0.85"/>
-          <path d="M18 16 H62" stroke="#ff007f" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M21 18 H65 L39 68 H26 L49 28 H21 Z" fill="#592e00"/>
+          <path d="M17 14 H62 L35 65 H22 L46 25 H17 Z" fill="url(#g-gold)" stroke="#fff7cc" stroke-width="1.5" stroke-linejoin="round"/>
+          <polygon points="18,15 60,15 55,21 18,21" fill="rgba(255,255,255,0.45)"/>
+          <path d="M19 19 H58" stroke="#ff007f" stroke-width="2" stroke-linecap="round"/>
+          <path d="M47 25 L26 63" stroke="#fff9d6" stroke-width="1.2" opacity="0.8"/>
         </svg>`,
       DIAMOND: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <polygon points="24,18 56,18 68,34 40,66 12,34" fill="rgba(0,240,255,0.09)" stroke="#00f0ff" stroke-width="2.8" stroke-linejoin="round"/>
-          <polyline points="12,34 68,34" stroke="#00f0ff" stroke-width="1.8"/>
-          <polyline points="24,18 30,34 40,66 50,34 56,18" stroke="#b8fbff" stroke-width="1.4" stroke-linejoin="round"/>
-          <line x1="30" y1="34" x2="50" y2="34" stroke="#ffffff" stroke-width="1" opacity="0.8"/>
+          <polygon points="23,16 57,16 70,33 40,68 10,33" fill="url(#g-cyan)" stroke="#e0ffff" stroke-width="1.5" stroke-linejoin="round"/>
+          <polygon points="23,16 57,16 50,33 30,33" fill="rgba(255,255,255,0.42)"/>
+          <polygon points="23,16 30,33 10,33" fill="rgba(224,255,255,0.22)"/>
+          <polygon points="50,33 70,33 40,68" fill="rgba(0,30,66,0.45)"/>
+          <polygon points="30,33 50,33 40,68" fill="rgba(0,240,255,0.22)"/>
+          <polyline points="10,33 70,33" stroke="#ffffff" stroke-width="1.2" opacity="0.85"/>
+          <polyline points="23,16 30,33 40,68 50,33 57,16" stroke="#b8fbff" stroke-width="1.2" stroke-linejoin="round"/>
         </svg>`,
       BOLT: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <polygon points="46,10 18,44 38,44 32,70 62,34 42,34" fill="#e6192e" stroke="#ffd100" stroke-width="3" stroke-linejoin="round"/>
-          <polyline points="44,16 24,41 40,41 35,63" stroke="#fff0b3" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>
+          <polygon points="47,9 17,44 37,44 31,71 63,34 43,34" fill="url(#g-red)" stroke="url(#g-gold)" stroke-width="2.8" stroke-linejoin="round"/>
+          <polygon points="46,12 21,42 36,42 42,27" fill="rgba(255,255,255,0.28)"/>
+          <polygon points="43,36 59,36 33,67 39,43" fill="rgba(60,0,10,0.35)"/>
+          <polyline points="45,14 23,41 39,41 34,64" stroke="#fff7cc" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
         </svg>`,
       CHERRY: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <path d="M28 46 C28 30 42 22 48 14 C44 26 52 34 54 46" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M48 14 C56 12 63 17 64 23 C57 24 51 21 48 14 Z" fill="rgba(0,255,136,0.12)" stroke="#00ff88" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="27" cy="54" r="12" fill="rgba(255,0,127,0.12)" stroke="#ff007f" stroke-width="2.8"/>
-          <circle cx="53" cy="56" r="12" fill="rgba(255,0,127,0.12)" stroke="#ff007f" stroke-width="2.8"/>
-          <path d="M22 50 A6 6 0 0 1 28 46" stroke="#ffd1e8" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M48 52 A6 6 0 0 1 54 48" stroke="#ffd1e8" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M27 45 C27 29 41 21 48 12 C44 25 52 33 54 45" stroke="url(#g-emerald)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M48 12 C57 10 65 16 66 23 C58 24 51 20 48 12 Z" fill="url(#g-emerald)" stroke="#d1ffe8" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="27" cy="54" r="13" fill="url(#g-magenta)" stroke="#ffd6eb" stroke-width="1.4"/>
+          <ellipse cx="23" cy="48" rx="4.5" ry="2.5" transform="rotate(-30 23 48)" fill="rgba(255,255,255,0.55)"/>
+          <circle cx="53" cy="56" r="13" fill="url(#g-magenta)" stroke="#ffd6eb" stroke-width="1.4"/>
+          <ellipse cx="49" cy="50" rx="4.5" ry="2.5" transform="rotate(-30 49 50)" fill="rgba(255,255,255,0.55)"/>
         </svg>`,
       BAR: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <rect x="10" y="23" width="60" height="34" rx="8" fill="rgba(168,85,247,0.1)" stroke="#a855f7" stroke-width="2.8"/>
-          <rect x="14" y="27" width="52" height="26" rx="5" stroke="#00f0ff" stroke-width="1.2" opacity="0.8"/>
-          <text x="40" y="46" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="18" letter-spacing="2" fill="none" stroke="#ffffff" stroke-width="1.4">BAR</text>
+          <rect x="8" y="21" width="64" height="38" rx="9" fill="url(#g-chrome)" stroke="#ffffff" stroke-width="1.3"/>
+          <rect x="12" y="25" width="56" height="30" rx="6" fill="url(#g-violet)" stroke="#00f0ff" stroke-width="1.2"/>
+          <path d="M14 27 H66 V37 H14 Z" fill="rgba(255,255,255,0.16)"/>
+          <text x="40" y="47" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="19" letter-spacing="2" fill="url(#g-chrome)" stroke="#ffffff" stroke-width="0.9">BAR</text>
         </svg>`,
       ACE: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <text x="40" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="54" fill="rgba(255,77,141,0.1)" stroke="#ff4d8d" stroke-width="2.8">A</text>
-          <text x="40" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="54" fill="none" stroke="#ffd6e5" stroke-width="0.7" opacity="0.8">A</text>
+          <text x="41" y="61" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="56" fill="#3a001c">A</text>
+          <text x="40" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="56" fill="url(#g-magenta)" stroke="#ffd6eb" stroke-width="1.2">A</text>
         </svg>`,
       KING: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <text x="40" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="54" fill="rgba(255,140,0,0.14)" stroke="#ff8c00" stroke-width="2.8">K</text>
-          <text x="40" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="54" fill="none" stroke="#ffd8a8" stroke-width="0.7" opacity="0.85">K</text>
+          <text x="41" y="61" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="56" fill="#471800">K</text>
+          <text x="40" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="56" fill="url(#g-orange)" stroke="#ffe5cc" stroke-width="1.2">K</text>
         </svg>`,
       QUEEN: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <text x="40" y="57" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="52" fill="rgba(192,132,252,0.1)" stroke="#c084fc" stroke-width="2.8">Q</text>
-          <text x="40" y="57" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="52" fill="none" stroke="#f0dbff" stroke-width="0.7" opacity="0.8">Q</text>
+          <text x="41" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="54" fill="#210542">Q</text>
+          <text x="40" y="57" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="54" fill="url(#g-violet)" stroke="#f3d9ff" stroke-width="1.2">Q</text>
         </svg>`,
       JACK: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <text x="40" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="54" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" stroke-width="2.8">J</text>
-          <text x="40" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="54" fill="none" stroke="#d4f1ff" stroke-width="0.7" opacity="0.8">J</text>
+          <text x="41" y="61" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="56" fill="#062647">J</text>
+          <text x="40" y="59" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="56" fill="url(#g-sky)" stroke="#e0f7ff" stroke-width="1.2">J</text>
         </svg>`,
       WILD: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <polygon points="40,10 68,26 68,54 40,70 12,54 12,26" fill="rgba(0,240,255,0.12)" stroke="#00f0ff" stroke-width="2.8" stroke-linejoin="round"/>
-          <polygon points="40,16 62,29 62,51 40,64 18,51 18,29" stroke="#ffffff" stroke-width="1" opacity="0.65"/>
-          <text x="40" y="45" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="14.5" letter-spacing="1" fill="#ffffff">WILD</text>
+          <polygon points="40,7 71,24 71,56 40,73 9,56 9,24" fill="url(#g-chrome)" stroke="#e0ffff" stroke-width="1.3" stroke-linejoin="round"/>
+          <polygon points="40,12 66,27 66,53 40,68 14,53 14,27" fill="url(#g-obsidian)" stroke="url(#g-cyan)" stroke-width="2.4" stroke-linejoin="round"/>
+          <polygon points="40,13 64,27 40,34 16,27" fill="rgba(0,240,255,0.18)"/>
+          <text x="40" y="46" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="16" letter-spacing="1.2" fill="url(#g-cyan)" stroke="#ffffff" stroke-width="0.7">WILD</text>
         </svg>`,
       MYST: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <polygon points="40,10 70,40 40,70 10,40" fill="rgba(0,255,136,0.1)" stroke="#00ff88" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M32 31 C32 25 36 22 41 22 C46 22 49 25 49 30 C49 35 44 37 41 40 C40 41 40 43 40 45" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="40" cy="54" r="2.2" fill="#00ff88" stroke="#ffffff" stroke-width="1"/>
+          <polygon points="40,7 73,40 40,73 7,40" fill="url(#g-obsidian)" stroke="url(#g-emerald)" stroke-width="2.6" stroke-linejoin="round"/>
+          <polygon points="40,14 66,40 40,66 14,40" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.1"/>
+          <polygon points="40,10 69,40 40,40 11,40" fill="rgba(0,255,136,0.1)"/>
+          <path d="M31 31 C31 24 35.5 21 41 21 C46.5 21 50 24.5 50 30 C50 35 44.5 37.5 41.5 40.5 C40.2 41.8 40 43.5 40 46" stroke="url(#g-emerald)" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M31 31 C31 24 35.5 21 41 21 C46.5 21 50 24.5 50 30 C50 35 44.5 37.5 41.5 40.5 C40.2 41.8 40 43.5 40 46" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+          <circle cx="40" cy="55" r="3" fill="url(#g-emerald)" stroke="#ffffff" stroke-width="1"/>
         </svg>`,
       WHEEL: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <circle cx="40" cy="42" r="25" fill="rgba(255,209,0,0.08)" stroke="#ffd100" stroke-width="2.8"/>
-          <circle cx="40" cy="42" r="14" stroke="#00f0ff" stroke-width="1.6"/>
-          <circle cx="40" cy="42" r="5" fill="#070a12" stroke="#ffffff" stroke-width="1.8"/>
-          <line x1="40" y1="17" x2="40" y2="37" stroke="#ffd100" stroke-width="1.5"/>
-          <line x1="40" y1="47" x2="40" y2="67" stroke="#ffd100" stroke-width="1.5"/>
-          <line x1="15" y1="42" x2="35" y2="42" stroke="#ffd100" stroke-width="1.5"/>
-          <line x1="45" y1="42" x2="65" y2="42" stroke="#ffd100" stroke-width="1.5"/>
-          <polygon points="40,19 35,9 45,9" fill="#ff007f" stroke="#ffffff" stroke-width="1"/>
+          <circle cx="40" cy="43" r="27" fill="url(#g-obsidian)" stroke="url(#g-gold)" stroke-width="3.6"/>
+          <path d="M40 43 L40 18 A25 25 0 0 1 65 43 Z" fill="rgba(0,240,255,0.28)"/>
+          <path d="M40 43 L65 43 A25 25 0 0 1 40 68 Z" fill="rgba(255,0,127,0.28)"/>
+          <path d="M40 43 L40 68 A25 25 0 0 1 15 43 Z" fill="rgba(255,209,0,0.25)"/>
+          <path d="M40 43 L15 43 A25 25 0 0 1 40 18 Z" fill="rgba(184,77,255,0.28)"/>
+          <circle cx="40" cy="43" r="15" stroke="url(#g-cyan)" stroke-width="1.8"/>
+          <line x1="40" y1="18" x2="40" y2="68" stroke="#fff7cc" stroke-width="1.3" opacity="0.8"/>
+          <line x1="15" y1="43" x2="65" y2="43" stroke="#fff7cc" stroke-width="1.3" opacity="0.8"/>
+          <circle cx="40" cy="43" r="6.5" fill="url(#g-chrome)" stroke="#ffffff" stroke-width="1.2"/>
+          <polygon points="40,20 33,8 47,8" fill="url(#g-magenta)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
         </svg>`,
       ORB: `
         <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
-          <circle cx="40" cy="40" r="26" fill="rgba(255,0,127,0.14)" stroke="#ff007f" stroke-width="3"/>
-          <circle cx="40" cy="40" r="18" stroke="#ffd100" stroke-width="1.8" stroke-dasharray="6 4"/>
-          <circle cx="40" cy="40" r="9" fill="rgba(255,209,0,0.18)" stroke="#ffffff" stroke-width="1.5"/>
-          <path d="M26 24 A20 20 0 0 1 40 19" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+          <circle cx="40" cy="40" r="27" fill="url(#g-obsidian)" stroke="url(#g-magenta)" stroke-width="3.4"/>
+          <circle cx="40" cy="40" r="19" fill="rgba(255,0,127,0.22)" stroke="url(#g-gold)" stroke-width="2" stroke-dasharray="7 4"/>
+          <circle cx="40" cy="40" r="11" fill="url(#g-magenta)" stroke="#fff7cc" stroke-width="1.5"/>
+          <path d="M23 26 A21 21 0 0 1 44 18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+          <circle cx="36" cy="36" r="3" fill="rgba(255,255,255,0.65)"/>
+        </svg>`,
+      /* ==================== 6TH MULTIPLIER REEL ICONS ==================== */
+      M_BLANK: `
+        <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
+          <line x1="26" y1="40" x2="54" y2="40" stroke="rgba(132,146,166,0.35)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      M_2X: `
+        <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
+          <rect x="10" y="16" width="60" height="48" rx="12" fill="url(#g-obsidian)" stroke="url(#g-cyan)" stroke-width="2.6"/>
+          <text x="40" y="51" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="30" fill="url(#g-cyan)" stroke="#ffffff" stroke-width="0.9">2X</text>
+        </svg>`,
+      M_3X: `
+        <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
+          <rect x="10" y="16" width="60" height="48" rx="12" fill="url(#g-obsidian)" stroke="url(#g-violet)" stroke-width="2.6"/>
+          <text x="40" y="51" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="30" fill="url(#g-violet)" stroke="#ffffff" stroke-width="0.9">3X</text>
+        </svg>`,
+      M_5X: `
+        <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
+          <rect x="10" y="16" width="60" height="48" rx="12" fill="url(#g-obsidian)" stroke="url(#g-magenta)" stroke-width="2.8"/>
+          <text x="40" y="51" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="30" fill="url(#g-magenta)" stroke="#ffffff" stroke-width="0.9">5X</text>
+        </svg>`,
+      M_10X: `
+        <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
+          <rect x="7" y="15" width="66" height="50" rx="12" fill="url(#g-obsidian)" stroke="url(#g-gold)" stroke-width="3.2"/>
+          <text x="40" y="50" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="27" fill="url(#g-gold)" stroke="#ffffff" stroke-width="0.9">10X</text>
+        </svg>`,
+      M_WILD: `
+        <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
+          <polygon points="40,8 70,24 70,56 40,72 10,56 10,24" fill="url(#g-obsidian)" stroke="url(#g-cyan)" stroke-width="2.8" stroke-linejoin="round"/>
+          <text x="40" y="38" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="14" fill="url(#g-gold)">+2</text>
+          <text x="40" y="54" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="13" fill="url(#g-cyan)" stroke="#ffffff" stroke-width="0.5">WILD</text>
+        </svg>`,
+      M_VAULT: `
+        <svg class="sym-svg" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="27" fill="url(#g-obsidian)" stroke="url(#g-emerald)" stroke-width="2.8"/>
+          <text x="40" y="38" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="15" fill="url(#g-emerald)">2X</text>
+          <text x="40" y="53" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="11" fill="#ffffff">VAULT</text>
         </svg>`
     };
 
-    // ==================== UPGRADED VEGAS MECHANICAL & FM-SYNTH AUDIO ENGINE ====================
+    // ==================== VEGAS MECHANICAL & FM-SYNTH AUDIO ENGINE ====================
     const AudioEngine = (() => {
       let ctx = null;
       let masterGain = null;
@@ -1391,9 +1615,11 @@
       };
     })();
 
-    // ==================== 5x5 (3,125-WAYS) BALANCED MATH ====================
-    const COLS = 5;
+    // ==================== 5x5 MAIN GRID + 6TH MULTIPLIER REEL ====================
+    const COLS = 5;        // Main paying reels (3,125 ways)
+    const TOTAL_REELS = 6; // 5 Main Reels + 1 Multiplier Reel (index 5)
     const ROWS = 5;
+    const MOD_ACTIVE_ROW = 2; // Center Pay-Window row on Reel 6
     const BASE_SCALAR = 0.025;
     const WHEEL_TRIGGER_COUNT = 4;
     const ORB_TRIGGER_COUNT = 5;
@@ -1414,7 +1640,18 @@
       { id: 'ORB',     label: 'ORB',     pay: 0,   weight: 10 }
     ];
 
+    const MOD_SYMBOLS = [
+      { id: 'M_BLANK', label: '—',        mult: 1,  weight: 42 },
+      { id: 'M_2X',    label: '2X WIN',   mult: 2,  weight: 24 },
+      { id: 'M_3X',    label: '3X WIN',   mult: 3,  weight: 14 },
+      { id: 'M_5X',    label: '5X WIN',   mult: 5,  weight: 7 },
+      { id: 'M_10X',   label: '10X WIN',  mult: 10, weight: 2 },
+      { id: 'M_VAULT', label: '2X VAULT', mult: 1,  weight: 6 },
+      { id: 'M_WILD',  label: '+2 WILD',  mult: 1,  weight: 5 }
+    ];
+
     const SPECIAL_IDS = new Set(['WILD', 'WHEEL', 'ORB', 'MYST']);
+    const SHEEN_IDS = new Set(['SEVEN', 'DIAMOND', 'BOLT', 'CHERRY', 'BAR', 'WILD', 'MYST', 'WHEEL', 'ORB', 'M_2X', 'M_3X', 'M_5X', 'M_10X', 'M_WILD', 'M_VAULT']);
     const COMBO_COLORS = ['#ffd100', '#00f0ff', '#ff007f', '#00ff88', '#b84dff'];
 
     const state = {
@@ -1427,6 +1664,7 @@
       slamRequested: false,
       auto: false,
       grid: Array.from({ length: COLS }, () => Array(ROWS).fill(null)),
+      modReel: Array(ROWS).fill(null),
       progGrand: 0,
       progMajor: 0
     };
@@ -1664,7 +1902,7 @@
       });
     }
 
-    // ==================== 2-PHASE SEQUENTIAL REEL PHYSICS + BONUS TILE HIGHLIGHTS ====================
+    // ==================== 2-PHASE SEQUENTIAL 6-REEL PHYSICS ====================
     function pickSymbol() {
       const totalW = SYMBOLS.reduce((a, s) => a + s.weight, 0);
       let r = Math.random() * totalW;
@@ -1679,14 +1917,31 @@
       return { ...SYMBOLS[0] };
     }
 
+    function pickModSymbol() {
+      const totalW = MOD_SYMBOLS.reduce((a, s) => a + s.weight, 0);
+      let r = Math.random() * totalW;
+      for (const s of MOD_SYMBOLS) {
+        r -= s.weight;
+        if (r <= 0) return { ...s };
+      }
+      return { ...MOD_SYMBOLS[0] };
+    }
+
     function cellMarkup(sym) {
       const tag = sym.id === 'ORB' ? fmt(sym.orbVal || totalBet() * 2) : sym.label;
       return `<div class="cell-inner"><div class="sym-svg-wrap">${SVG_ICONS[sym.id]}</div><div class="sym-tag">${tag}</div></div>`;
     }
 
+    function cellClassList(sym, extraClass = '') {
+      const classes = ['cell'];
+      if (SHEEN_IDS.has(sym.id)) classes.push('has-sheen');
+      if (extraClass) classes.push(extraClass);
+      return classes.join(' ');
+    }
+
     function createCellElement(sym, id = '', extraClass = '') {
       const cell = document.createElement('div');
-      cell.className = 'cell' + (extraClass ? ' ' + extraClass : '');
+      cell.className = cellClassList(sym, extraClass);
       if (id) cell.id = id;
       cell.dataset.sym = sym.id;
       cell.innerHTML = cellMarkup(sym);
@@ -1694,7 +1949,7 @@
     }
 
     function renderCell(cell, sym, extraClass = '') {
-      cell.className = 'cell' + (extraClass ? ' ' + extraClass : '');
+      cell.className = cellClassList(sym, extraClass);
       cell.dataset.sym = sym.id;
       cell.innerHTML = cellMarkup(sym);
     }
@@ -1702,19 +1957,38 @@
     function buildGridDOM() {
       const container = $('reelGrid');
       container.innerHTML = '';
-      for (let c = 0; c < COLS; c++) {
+      for (let c = 0; c < TOTAL_REELS; c++) {
+        const isModCol = c === COLS;
         const col = document.createElement('div');
-        col.className = 'reel-col';
+        col.className = 'reel-col' + (isModCol ? ' mod-col' : '');
         col.id = `col-${c}`;
+
+        if (isModCol) {
+          const badge = document.createElement('div');
+          badge.className = 'mod-window-badge';
+          badge.textContent = 'MULTIPLIER';
+          col.appendChild(badge);
+
+          const winFrame = document.createElement('div');
+          winFrame.className = 'mod-window-frame';
+          col.appendChild(winFrame);
+        }
 
         const strip = document.createElement('div');
         strip.className = 'reel-strip';
         strip.id = `strip-${c}`;
 
         for (let r = 0; r < ROWS; r++) {
-          const sym = pickSymbol();
-          state.grid[c][r] = sym;
-          strip.appendChild(createCellElement(sym, `cell-${c}-${r}`));
+          if (isModCol) {
+            const sym = pickModSymbol();
+            state.modReel[r] = sym;
+            const cls = r === MOD_ACTIVE_ROW ? '' : 'mod-inactive';
+            strip.appendChild(createCellElement(sym, `cell-${c}-${r}`, cls));
+          } else {
+            const sym = pickSymbol();
+            state.grid[c][r] = sym;
+            strip.appendChild(createCellElement(sym, `cell-${c}-${r}`));
+          }
         }
         col.appendChild(strip);
         container.appendChild(col);
@@ -1722,7 +1996,7 @@
     }
 
     function highlightTeaseTiles(upToCol, wheelTease, orbTease) {
-      for (let c = 0; c < upToCol; c++) {
+      for (let c = 0; c < Math.min(upToCol, COLS); c++) {
         for (let r = 0; r < ROWS; r++) {
           const symId = state.grid[c][r]?.id;
           if ((wheelTease && symId === 'WHEEL') || (orbTease && symId === 'ORB')) {
@@ -1743,38 +2017,43 @@
       return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
     }
 
-    function runSequentialReels(nextGrid, specialTracker) {
+    function runSequentialReels(nextGrid, nextModReel, specialTracker) {
       return new Promise(resolveAll => {
         const CRUISE_SPEED = 2050;
         const BRAKE_DIST_CELLS = 4.2;
         const BRAKE_DUR = 310;
         const SLAM_BRAKE_DUR = 220;
 
-        // Track exact tease type (WHEEL or ORB) per reel so we can highlight those exact tiles
         const teaseInfo = [];
         let wheelSoFar = 0, orbSoFar = 0;
-        for (let c = 0; c < COLS; c++) {
-          const wheelTease = wheelSoFar >= WHEEL_TRIGGER_COUNT - 1 && c >= 2;
-          const orbTease = orbSoFar >= ORB_TRIGGER_COUNT - 1 && c >= 2;
-          teaseInfo[c] = { active: wheelTease || orbTease, wheelTease, orbTease };
-          wheelSoFar += nextGrid[c].filter(s => s.id === 'WHEEL').length;
-          orbSoFar += nextGrid[c].filter(s => s.id === 'ORB').length;
+        for (let c = 0; c < TOTAL_REELS; c++) {
+          if (c < COLS) {
+            const wheelTease = wheelSoFar >= WHEEL_TRIGGER_COUNT - 1 && c >= 2;
+            const orbTease = orbSoFar >= ORB_TRIGGER_COUNT - 1 && c >= 2;
+            teaseInfo[c] = { active: wheelTease || orbTease, wheelTease, orbTease };
+            wheelSoFar += nextGrid[c].filter(s => s.id === 'WHEEL').length;
+            orbSoFar += nextGrid[c].filter(s => s.id === 'ORB').length;
+          } else {
+            teaseInfo[c] = { active: false, wheelTease: false, orbTease: false };
+          }
         }
 
         const reels = [];
-        for (let c = 0; c < COLS; c++) {
+        for (let c = 0; c < TOTAL_REELS; c++) {
+          const isModCol = c === COLS;
           const colEl = $(`col-${c}`);
           const strip = $(`strip-${c}`);
           const cellH = colEl.clientHeight / ROWS;
           const loopH = cellH * ROWS;
 
-          const cruiseSyms = Array.from({ length: ROWS }, () => pickSymbol());
+          const cruiseSyms = Array.from({ length: ROWS }, () => isModCol ? pickModSymbol() : pickSymbol());
           strip.innerHTML = '';
           [...cruiseSyms, ...cruiseSyms].forEach(sym => strip.appendChild(createCellElement(sym)));
           strip.classList.add('blur-motion');
 
           reels.push({
             c,
+            isModCol,
             colEl,
             strip,
             cellH,
@@ -1800,9 +2079,10 @@
           reel.brakeDur = isSlam ? SLAM_BRAKE_DUR : BRAKE_DUR;
           reel.brakeStartOffset = reel.cellH * BRAKE_DIST_CELLS;
 
-          const fillers = Array.from({ length: ROWS }, () => pickSymbol());
+          const targetCol = reel.isModCol ? nextModReel : nextGrid[reel.c];
+          const fillers = Array.from({ length: ROWS }, () => reel.isModCol ? pickModSymbol() : pickSymbol());
           reel.strip.innerHTML = '';
-          [...nextGrid[reel.c], ...fillers].forEach(sym => reel.strip.appendChild(createCellElement(sym)));
+          [...targetCol, ...fillers].forEach(sym => reel.strip.appendChild(createCellElement(sym)));
           reel.strip.style.transform = `translateY(-${reel.brakeStartOffset}px)`;
         }
 
@@ -1814,13 +2094,24 @@
 
           let hasSpecial = false;
           reel.strip.innerHTML = '';
-          for (let r = 0; r < ROWS; r++) {
-            const sym = nextGrid[reel.c][r];
-            state.grid[reel.c][r] = sym;
-            const isSpecial = SPECIAL_IDS.has(sym.id);
-            if (isSpecial) hasSpecial = true;
-            // Highlight special tiles on landing to match the escalating bell chime
-            reel.strip.appendChild(createCellElement(sym, `cell-${reel.c}-${r}`, isSpecial ? 'special-hit' : ''));
+
+          if (reel.isModCol) {
+            for (let r = 0; r < ROWS; r++) {
+              const sym = nextModReel[r];
+              state.modReel[r] = sym;
+              const isActiveMod = r === MOD_ACTIVE_ROW && sym.id !== 'M_BLANK';
+              if (isActiveMod) hasSpecial = true;
+              const cls = r !== MOD_ACTIVE_ROW ? 'mod-inactive' : (isActiveMod ? 'special-hit' : '');
+              reel.strip.appendChild(createCellElement(sym, `cell-${reel.c}-${r}`, cls));
+            }
+          } else {
+            for (let r = 0; r < ROWS; r++) {
+              const sym = nextGrid[reel.c][r];
+              state.grid[reel.c][r] = sym;
+              const isSpecial = SPECIAL_IDS.has(sym.id);
+              if (isSpecial) hasSpecial = true;
+              reel.strip.appendChild(createCellElement(sym, `cell-${reel.c}-${r}`, isSpecial ? 'special-hit' : ''));
+            }
           }
 
           AudioEngine.playReelStop(reel.c);
@@ -1849,10 +2140,10 @@
                 startBrake(r, now, true);
               }
             });
-            nextToBrake = COLS;
+            nextToBrake = TOTAL_REELS;
           }
 
-          if (nextToBrake < COLS) {
+          if (nextToBrake < TOTAL_REELS) {
             const prevDone = nextToBrake === 0 || reels[nextToBrake - 1].phase === 'stopped';
             if (prevDone) {
               const targetReel = reels[nextToBrake];
@@ -1860,7 +2151,6 @@
               if (tInfo.active && !targetReel.teaseActive) {
                 targetReel.teaseActive = true;
                 targetReel.colEl.classList.add('anticipate');
-                // Highlight all already-landed bonus tiles that triggered this tease
                 highlightTeaseTiles(nextToBrake, tInfo.wheelTease, tInfo.orbTease);
                 AudioEngine.playBonusTease(950);
                 brakeReadyAt = now + 900;
@@ -1887,7 +2177,7 @@
             }
           }
 
-          if (stoppedCount < COLS) {
+          if (stoppedCount < TOTAL_REELS) {
             requestAnimationFrame(tick);
           } else {
             clearTeaseHighlights();
@@ -1899,7 +2189,7 @@
       });
     }
 
-    // ==================== CORE SPIN + CASCADES ====================
+    // ==================== CORE SPIN + CASCADES + REEL 6 MODIFIERS ====================
     async function spin() {
       if (state.spinning) {
         if (state.canSlamStop) {
@@ -1939,16 +2229,46 @@
       updateUI();
 
       const nextGrid = Array.from({ length: COLS }, () => Array.from({ length: ROWS }, () => pickSymbol()));
+      const nextModReel = Array.from({ length: ROWS }, () => pickModSymbol());
       const specialTracker = { hits: 0 };
 
       AudioEngine.startSpinLoop();
-      await runSequentialReels(nextGrid, specialTracker);
+      await runSequentialReels(nextGrid, nextModReel, specialTracker);
       AudioEngine.stopSpinLoop();
 
       state.canSlamStop = false;
       $('spinBtn').disabled = true;
       $('spinBtn').classList.remove('stop-mode');
       $('spinBtn').textContent = 'SPIN';
+
+      // Read Active Reel 6 Modifier (Center Pay-Window)
+      const activeMod = state.modReel[MOD_ACTIVE_ROW];
+      const reel6Mult = activeMod.mult || 1;
+      const modCellEl = $(`cell-${COLS}-${MOD_ACTIVE_ROW}`);
+
+      // 0. Reel 6 "+2 WILD" Modifier Injection
+      const wildSym = SYMBOLS.find(s => s.id === 'WILD');
+      if (activeMod.id === 'M_WILD') {
+        const candidates = [];
+        for (let c = 1; c <= 3; c++) {
+          for (let r = 0; r < ROWS; r++) {
+            if (!SPECIAL_IDS.has(state.grid[c][r].id)) candidates.push([c, r]);
+          }
+        }
+        candidates.sort(() => Math.random() - 0.5);
+        const picks = candidates.slice(0, 2);
+        if (picks.length > 0) {
+          $('winBanner').textContent = 'REEL 6 BONUS → +2 WILDS INJECTED!';
+          if (modCellEl) modCellEl.classList.add('win');
+          await sleep(320);
+          picks.forEach(([c, r]) => {
+            state.grid[c][r] = { ...wildSym };
+            renderCell($(`cell-${c}-${r}`), state.grid[c][r], 'special-hit');
+          });
+          AudioEngine.playSpecialSymbolHit(3);
+          await sleep(260);
+        }
+      }
 
       // 1. Mystery Symbol Reveal
       const mystCells = [];
@@ -1970,7 +2290,6 @@
 
       // 2. Expanding Wild (Reel 3 Only for 5x5 Balance)
       const expandedOriginals = {};
-      const wildSym = SYMBOLS.find(s => s.id === 'WILD');
       if (state.grid[2].some(s => s.id === 'WILD')) {
         expandedOriginals[2] = state.grid[2].map(s => ({ ...s }));
         for (let r = 0; r < ROWS; r++) {
@@ -1979,19 +2298,24 @@
         }
       }
 
-      // 3. Evaluate 3,125-Ways + Cascading Wins + Escalating FM Combo Dings
+      // 3. Evaluate 3,125-Ways + Cascading Wins + Reel 6 Multiplier
       let cascadeMult = 1;
       let totalSpinWin = 0;
       let totalCombos = 0;
 
       while (true) {
-        const { winAmt, winCoords, winPaths } = evaluateWays(bet, cascadeMult);
+        const effectiveMult = cascadeMult * reel6Mult;
+        const { winAmt, winCoords, winPaths } = evaluateWays(bet, effectiveMult);
         if (winAmt <= 0) break;
 
         totalSpinWin += winAmt;
         totalCombos += winPaths.length;
-        $('cascadeBadge').textContent = `CASCADE ${cascadeMult}X`;
+        $('cascadeBadge').textContent = reel6Mult > 1
+          ? `CASCADE ${cascadeMult}X · REEL 6: ${reel6Mult}X`
+          : `CASCADE ${cascadeMult}X`;
+
         winCoords.forEach(([c, r]) => $(`cell-${c}-${r}`).classList.add('win'));
+        if (reel6Mult > 1 && modCellEl) modCellEl.classList.add('win');
         drawPaylines(winPaths);
 
         const ratio = winAmt / bet;
@@ -2031,13 +2355,16 @@
       if (totalSpinWin > 0) {
         const ratio = totalSpinWin / bet;
         const tierLabel = ratio >= 25 ? 'EPIC WIN!!' : ratio >= 10 ? 'MEGA WIN!' : ratio >= 5 ? 'BIG WIN!' : 'WIN';
-        const comboText = totalCombos === 1 ? ' (1 COMBO)' : ` (${totalCombos} COMBOS)`;
+        const modTag = reel6Mult > 1 ? ` [${reel6Mult}X REEL 6]` : '';
+        const comboText = (totalCombos === 1 ? ' (1 COMBO)' : ` (${totalCombos} COMBOS)`) + modTag;
         animateWinRollup(totalSpinWin, tierLabel, comboText);
       } else {
-        $('winBanner').textContent = 'TRY AGAIN // CHASE THE NEON VAULT';
+        $('winBanner').textContent = activeMod.id === 'M_VAULT'
+          ? 'REEL 6: 2X VAULT CHARGE APPLIED!'
+          : 'TRY AGAIN // CHASE THE NEON VAULT';
       }
 
-      // 4. Charge Vault & Check Feature Triggers (4+ Wheels, 5+ Orbs)
+      // 4. Charge Vault (with Reel 6 2X VAULT Boost) & Check Feature Triggers
       let wheelCount = 0, orbCount = 0;
       for (let c = 0; c < COLS; c++) {
         for (let r = 0; r < ROWS; r++) {
@@ -2046,7 +2373,13 @@
         }
       }
 
-      state.vault = Math.min(100, state.vault + (orbCount * 0.8) + (wheelCount * 1.4) + 0.5);
+      let vaultGain = (orbCount * 0.8) + (wheelCount * 1.4) + 0.5;
+      if (activeMod.id === 'M_VAULT') {
+        vaultGain = Math.max(5, vaultGain * 2);
+        if (modCellEl) modCellEl.classList.add('win');
+      }
+
+      state.vault = Math.min(100, state.vault + vaultGain);
       $('vaultFill').style.width = Math.min(100, state.vault) + '%';
       $('vaultPct').textContent = Math.min(100, Math.floor(state.vault)) + '%';
       saveState();
@@ -2303,7 +2636,6 @@
       $('holdSpinBtn').disabled = true;
       $('holdStatus').textContent = 'SPINNING OPEN SLOTS...';
 
-      // Start spinning animation on every empty slot
       const emptyIndices = [];
       for (let i = 0; i < HS_SLOTS; i++) {
         if (hsBoard[i] === 0) {
@@ -2318,7 +2650,6 @@
         }
       }
 
-      // Pre-roll outcomes for this respin
       const newOrbs = {};
       emptyIndices.forEach(i => {
         if (Math.random() < 0.16) {
@@ -2329,7 +2660,6 @@
       AudioEngine.startSpinLoop();
       await sleep(340);
 
-      // Stop spinning slots column-by-column (left to right) like the main reels
       let landedCount = 0;
       for (let c = 0; c < COLS; c++) {
         let colHadEmpty = false;
@@ -2391,10 +2721,10 @@
 
     // ==================== PICK-ME VAULT BONUS (DISTINCT TIER COLORS) ====================
     const TIER_STYLES = {
-      MINI:  { color: '#ff8c00', glow: 'rgba(255, 140, 0, 0.35)' },   // Bright Orange
-      MINOR: { color: '#b84dff', glow: 'rgba(184, 77, 255, 0.35)' },  // Bright Purple
-      MAJOR: { color: '#ff007f', glow: 'rgba(255, 0, 127, 0.35)' },   // Neon Magenta
-      GRAND: { color: '#ffd100', glow: 'rgba(255, 209, 0, 0.4)' }     // Neon Gold
+      MINI:  { color: '#ff8c00', glow: 'rgba(255, 140, 0, 0.35)' },
+      MINOR: { color: '#b84dff', glow: 'rgba(184, 77, 255, 0.35)' },
+      MAJOR: { color: '#ff007f', glow: 'rgba(255, 0, 127, 0.35)' },
+      GRAND: { color: '#ffd100', glow: 'rgba(255, 209, 0, 0.4)' }
     };
 
     function openPickModal() {
